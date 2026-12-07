@@ -1,299 +1,124 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEA. – Eine Legende</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emberwild — Survival RPG</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    padding: 25px 8%;
-    align-items: center;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 5px;
-}
-
-nav span {
-    color: #888;
-    font-size: 13px;
-}
-
-.hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px;
-}
-
-.tag {
-    color: #aaa;
-    border: 1px solid #333;
-    padding: 9px 18px;
-    border-radius: 30px;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 30px;
-}
-
-h1 {
-    font-size: clamp(75px, 17vw, 170px);
-    letter-spacing: -10px;
-    background: linear-gradient(120deg, #fff, #777);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    animation: appear 1.5s ease;
-}
-
-.subtitle {
-    color: #999;
-    font-size: 17px;
-    margin-top: 20px;
-}
-
-button {
-    background: white;
-    color: black;
-    border: none;
-    padding: 15px 28px;
-    border-radius: 30px;
-    margin-top: 40px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: .3s;
-}
-
-button:hover {
-    transform: scale(1.08);
-    background: #ccc;
-}
-
-section {
-    padding: 90px 10%;
-}
-
-.section-title {
-    font-size: 35px;
-    margin-bottom: 35px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background: #121212;
-    border: 1px solid #252525;
-    padding: 30px;
-    border-radius: 18px;
-    transition: .3s;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    border-color: #777;
-}
-
-.card h3 {
-    margin-bottom: 15px;
-}
-
-.card p {
-    color: #999;
-    line-height: 1.7;
-}
-
-.quote {
-    text-align: center;
-    font-size: clamp(25px, 5vw, 45px);
-    font-weight: bold;
-    color: #ddd;
-    padding: 100px 15%;
-}
-
-.secret {
-    text-align: center;
-    padding: 100px 20px;
-}
-
-#message {
-    color: #aaa;
-    margin-top: 25px;
-    min-height: 30px;
-}
-
-footer {
-    text-align: center;
-    color: #555;
-    padding: 35px;
-    border-top: 1px solid #222;
-    font-size: 12px;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-html {
-    scroll-behavior: smooth;
-}
+:root{--bg:#101713;--panel:#17231d;--line:#34483a;--text:#e9f1e9;--muted:#a8b8aa;--gold:#e7bd72;--red:#e46d63;--green:#8bc58b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#24372c,#0d130f 65%);color:var(--text);font:15px/1.45 system-ui,Segoe UI,sans-serif;min-height:100vh}
+button{border:1px solid var(--line);background:#24372c;color:var(--text);padding:9px 13px;border-radius:9px;cursor:pointer;font-weight:650;transition:.15s}
+button:hover{border-color:var(--gold);background:#304938}button:disabled{opacity:.4;cursor:not-allowed}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #ffffff18;background:#0b100de8;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:3px}.brand span{color:var(--gold)}.top small{color:var(--muted)}
+.layout{max-width:1450px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}
+.gamebox,.sidebox{background:#111b15;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 55px #0005;overflow:hidden}
+.gamehead{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #ffffff15;gap:10px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.pill{padding:5px 9px;border-radius:20px;background:#24372c;color:var(--muted);font-size:12px}
+#world{display:block;width:100%;height:auto;background:#18271d;image-rendering:pixelated;touch-action:none}
+.hint{padding:10px 15px;color:var(--muted);font-size:12px;border-top:1px solid #ffffff15}
+.sidebox{padding:14px;display:flex;flex-direction:column;gap:13px}.section{border-bottom:1px solid #ffffff16;padding-bottom:12px}.section:last-child{border:0}
+h2{font-size:14px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin:0 0 9px}
+.row{display:flex;justify-content:space-between;gap:8px;margin:5px 0;color:var(--muted);font-size:13px}.row b{color:var(--text)}
+.bar{height:9px;background:#29362d;border-radius:8px;overflow:hidden;margin:5px 0 9px}.fill{height:100%;width:100%;background:var(--green);transition:width .2s}.fill.hp{background:var(--red)}.fill.xp{background:#8da7e8}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.item{font-size:12px;background:#1d2b22;border:1px solid #34483a;padding:7px;border-radius:8px;display:flex;justify-content:space-between;gap:5px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.actions button{font-size:12px}
+.log{height:125px;overflow:auto;background:#0b120d;border:1px solid #293b2e;border-radius:9px;padding:8px;font-size:12px;color:var(--muted)}
+.log p{margin:0 0 5px}.modalback{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal{width:min(560px,100%);background:#142019;border:1px solid #526a55;border-radius:16px;padding:20px;box-shadow:0 25px 90px #000b;max-height:85vh;overflow:auto}.modal h2{font-size:18px}.modalgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.modalcard{padding:12px;border:1px solid var(--line);border-radius:10px;background:#1b2b20}.modalcard p{font-size:12px;color:var(--muted);min-height:34px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e7bd72;color:#182019;padding:10px 16px;border-radius:30px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:30}
+.start{position:fixed;inset:0;background:linear-gradient(#07110ddd,#07110df2),radial-gradient(circle at 50% 35%,#3e6346,#101713);display:flex;align-items:center;justify-content:center;z-index:40;padding:20px}
+.startcard{width:min(620px,100%);text-align:center;background:#111b15;border:1px solid #526a55;border-radius:20px;padding:34px;box-shadow:0 25px 100px #0009}
+.startcard h1{font-size:clamp(38px,8vw,70px);letter-spacing:5px;margin:0;color:#e9f1e9}.startcard h1 span{color:var(--gold)}.startcard p{color:var(--muted);max-width:470px;margin:14px auto 22px}.startbuttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.mobile{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.section{min-width:0}.section:last-child{grid-column:1/-1}}
+@media(max-width:560px){.layout{padding:0 8px;margin:8px auto}.sidebox{display:flex}.top{padding:10px}.top small{display:none}.gamehead{padding:9px}.actions{grid-template-columns:repeat(3,1fr)}.hint{font-size:11px}}
 </style>
 </head>
-
 <body>
-
-<nav>
-    <div class="logo">LEA.</div>
-    <span>OFFICIAL WEBSITE™</span>
-</nav>
-
-<div class="hero">
-    <div class="tag">EINE BESONDERE PERSON</div>
-
-    <h1>LEA.</h1>
-
-    <p class="subtitle">
-        Manche Menschen sind einfach anders.
-        Lea ist einer davon.
-    </p>
-
-    <button onclick="document.getElementById('about').scrollIntoView()">
-        Lea entdecken ↓
-    </button>
-</div>
-
-<section id="about">
-    <h2 class="section-title">Wer ist Lea eigentlich?</h2>
-
-    <div class="cards">
-        <div class="card">
-            <h3>01 / Persönlichkeit</h3>
-            <p>
-                Eine Mischung aus Geheimnis, Chaos
-                und einer gewissen Portion Unberechenbarkeit.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>02 / Besonderheit</h3>
-            <p>
-                Nicht jeder versteht Lea.
-                Und vielleicht ist das auch besser so.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>03 / Legendenstatus</h3>
-            <p>
-                Nicht offiziell bestätigt.
-                Aber definitiv diskussionswürdig.
-            </p>
-        </div>
-    </div>
+<header class="top"><div class="brand">EMBER<span>WILD</span></div><small>Ein kleines Abenteuer am Rand der alten Wälder</small><div class="stats"><span class="pill" id="clock">Tag 1 · 08:00</span><span class="pill" id="weather">Klar</span></div></header>
+<main class="layout">
+<section class="gamebox">
+ <div class="gamehead"><div><b>Die vergessene Lichtung</b><div style="font-size:12px;color:var(--muted)">Erkunde, sammle, überlebe.</div></div><div class="stats"><span class="pill" id="level">Stufe 1</span><span class="pill" id="gold">0 Münzen</span></div></div>
+ <canvas id="world" width="900" height="600" aria-label="Spielwelt"></canvas>
+ <div class="hint">Steuerung: <b>WASD / Pfeiltasten</b> bewegen · <b>Leertaste</b> angreifen · <b>E</b> sammeln/reden · <b>I</b> Inventar · <b>C</b> Crafting · <b>Q</b> Quest</div>
 </section>
-
-<div class="quote">
-    „Manche sind einfach Menschen.
-    Und dann gibt es Lea.“
-</div>
-
-<section>
-    <h2 class="section-title">Die Lea-Statistiken</h2>
-
-    <div class="cards">
-        <div class="card">
-            <h3>∞</h3>
-            <p>Unberechenbarkeit</p>
-        </div>
-
-        <div class="card">
-            <h3>100%</h3>
-            <p>Lea sein</p>
-        </div>
-
-        <div class="card">
-            <h3>???</h3>
-            <p>Verbleibende Geheimnisse</p>
-        </div>
-    </div>
-</section>
-
-<div class="secret">
-    <h2>Du hast es bis hierher geschafft.</h2>
-    <p style="color:#888; margin-top:15px;">
-        Das verdient eigentlich eine Belohnung.
-    </p>
-
-    <button onclick="reveal()">Geheime Nachricht öffnen</button>
-
-    <p id="message"></p>
-</div>
-
-<footer>
-    LEA. © 2026 · Eine Website, die niemand bestellt hat.
-</footer>
-
+<aside class="sidebox">
+ <div class="section"><h2>Überleben</h2><div class="row"><span>❤️ Gesundheit</span><b id="hpText">100 / 100</b></div><div class="bar"><div class="fill hp" id="hpBar"></div></div><div class="row"><span>⚡ Ausdauer</span><b id="stText">100 / 100</b></div><div class="bar"><div class="fill" id="stBar"></div></div><div class="row"><span>✨ Erfahrung</span><b id="xpText">0 / 30</b></div><div class="bar"><div class="fill xp" id="xpBar"></div></div></div>
+ <div class="section"><h2>Inventar</h2><div class="items" id="inventory"></div></div>
+ <div class="section"><h2>Aktionen</h2><div class="actions"><button onclick="openModal('inventory')">Inventar</button><button onclick="openModal('craft')">Crafting</button><button onclick="openModal('quests')">Quests</button><button onclick="eatFood()">Essen</button><button onclick="rest()">Rasten</button><button onclick="saveGame()">Speichern</button></div></div>
+ <div class="section"><h2>Abenteuer-Log</h2><div class="log" id="log"></div></div>
+</aside>
+</main>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div id="modalcontent"></div><div class="modalfoot"><button onclick="closeModal()">Schließen</button></div></div></div>
+<div id="toast"></div>
+<div class="start" id="start"><div class="startcard"><h1>EMBER<span>WILD</span></h1><p>Du erwachst auf einer stillen Lichtung. Der Wald ist voller Rohstoffe, alter Ruinen und Dinge, die besser im Schatten bleiben. Finde deinen Weg.</p><div class="startbuttons"><button onclick="newGame()">Neues Abenteuer</button><button onclick="continueGame()">Spiel fortsetzen</button></div><p style="font-size:11px;margin-bottom:0">Dein Spielstand wird lokal in diesem Browser gespeichert.</p></div></div>
 <script>
-const messages = [
-    "Lea, du bist offiziell eine Legende. Angeblich.",
-    "Diese Website hat mehr Aufwand als erwartet.",
-    "Es gibt viele Fragen. Lea ist eine davon.",
-    "Herzlichen Glückwunsch. Du hast das Internet durchgespielt.",
-    "Die Welt war noch nicht bereit für diese Website."
-];
-
-function reveal() {
-    const random = Math.floor(Math.random() * messages.length);
-    document.getElementById("message").textContent =
-        messages[random];
+"use strict";
+const canvas=document.getElementById("world"),ctx=canvas.getContext("2d");
+const TILE=30, COLS=30, ROWS=20, WORLD_W=COLS*TILE, WORLD_H=ROWS*TILE;
+const defs={
+wood:{name:"Holz",icon:"🪵"},stone:{name:"Stein",icon:"🪨"},berry:{name:"Beeren",icon:"🫐"},herb:{name:"Kräuter",icon:"🌿"},fiber:{name:"Fasern",icon:"🧵"},meat:{name:"Fleisch",icon:"🍖"},potion:{name:"Trank",icon:"🧪"},sword:{name:"Holzschwert",icon:"🗡️"},coin:{name:"Münzen",icon:"🪙"}
+};
+let game,keys={},last=0,toastTimer;
+function freshGame(){
+ const map=[];
+ for(let y=0;y<ROWS;y++){map[y]=[];for(let x=0;x<COLS;x++){let r=Math.random();map[y][x]=r<.09?"water":r<.18?"sand":"grass";}}
+ const objects=[];
+ for(let i=0;i<95;i++){let x=2+Math.random()*(COLS-4),y=2+Math.random()*(ROWS-4),r=Math.random(),type=r<.28?"tree":r<.47?"rock":r<.7?"berry":r<.88?"herb":"wolf";if(Math.hypot(x-15,y-10)>3)objects.push({id:i,type,x:Math.floor(x),y:Math.floor(y),hp:type==="wolf"?35:1,alive:true,respawn:0});}
+ return {player:{x:15*TILE+15,y:10*TILE+15,hp:100,maxHp:100,st:100,maxSt:100,level:1,xp:0,xpNeed:30,coins:0,damage:12,dir:{x:0,y:1}},inventory:{wood:0,stone:0,berry:3,herb:0,fiber:0,meat:0,potion:0,sword:0},map,objects,day:1,time:8*60,weather:"Klar",quests:{gather:{progress:0,done:false},wolves:{progress:0,done:false}},kills:0,started:true};
 }
+function log(msg){let el=document.getElementById("log"),p=document.createElement("p");p.textContent="› "+msg;el.prepend(p);while(el.children.length>35)el.lastChild.remove();}
+function notify(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.opacity=0,1800);}
+function addItem(k,n=1){game.inventory[k]=(game.inventory[k]||0)+n;updateUI();}
+function spend(k,n){if((game.inventory[k]||0)<n)return false;game.inventory[k]-=n;return true;}
+function newGame(){game=freshGame();document.getElementById("start").style.display="none";log("Du bist auf der Lichtung angekommen.");log("Tipp: Sammle Holz und Kräuter mit E.");updateUI();draw();}
+function continueGame(){let raw=localStorage.getItem("emberwild-save");if(raw){try{game=JSON.parse(raw);document.getElementById("start").style.display="none";log("Spielstand geladen. Willkommen zurück!");updateUI();draw();}catch(e){notify("Spielstand konnte nicht geladen werden.");}}else notify("Kein Spielstand gefunden.");}
+function saveGame(){if(!game)return;localStorage.setItem("emberwild-save",JSON.stringify(game));notify("Spiel gespeichert.");log("Dein Fortschritt wurde gespeichert.");}
+function updateUI(){
+ if(!game)return;let p=game.player;
+ document.getElementById("hpText").textContent=`${Math.ceil(p.hp)} / ${p.maxHp}`;document.getElementById("hpBar").style.width=(p.hp/p.maxHp*100)+"%";
+ document.getElementById("stText").textContent=`${Math.ceil(p.st)} / ${p.maxSt}`;document.getElementById("stBar").style.width=(p.st/p.maxSt*100)+"%";
+ document.getElementById("xpText").textContent=`${p.xp} / ${p.xpNeed}`;document.getElementById("xpBar").style.width=(p.xp/p.xpNeed*100)+"%";
+ document.getElementById("level").textContent="Stufe "+p.level;document.getElementById("gold").textContent=p.coins+" Münzen";
+ document.getElementById("clock").textContent=`Tag ${game.day} · ${String(Math.floor(game.time/60)%24).padStart(2,"0")}:${String(Math.floor(game.time%60)).padStart(2,"0")}`;
+ document.getElementById("weather").textContent=game.weather;
+ let inv=document.getElementById("inventory");inv.innerHTML="";
+ Object.entries(defs).forEach(([k,d])=>{if(k==="coin")return;let n=game.inventory[k]||0;let div=document.createElement("div");div.className="item";div.innerHTML=`<span>${d.icon} ${d.name}</span><b>${n}</b>`;inv.append(div);});
+}
+function tileAt(x,y){let tx=Math.floor(x/TILE),ty=Math.floor(y/TILE);if(tx<0||ty<0||tx>=COLS||ty>=ROWS)return "water";return game.map[ty][tx];}
+function nearObject(){let p=game.player,best=null,dist=55;for(let o of game.objects){if(!o.alive)continue;let d=Math.hypot(o.x*TILE+15-p.x,o.y*TILE+15-p.y);if(d<dist){dist=d;best=o;}}return best;}
+function interact(){let o=nearObject();if(!o){notify("Hier ist nichts zum Sammeln.");return;}if(o.type==="wolf"){attack(o);return;}
+ o.alive=false;let drops={tree:["wood",2],rock:["stone",2],berry:["berry",2],herb:["herb",1]};let [item,n]=drops[o.type];addItem(item,n);if(item==="wood"||item==="stone"||item==="herb")game.quests.gather.progress+=n;log(`${defs[item].name} gesammelt (+${n}).`);gainXP(4);updateUI();draw();}
+function attack(target){let p=game.player;if(p.st<8){notify("Zu wenig Ausdauer.");return;}p.st-=8;let dmg=p.damage+(game.inventory.sword?8:0);target.hp-=dmg;log(`Du triffst den Wolf für ${dmg} Schaden.`);if(target.hp<=0){target.alive=false;game.kills++;addItem("meat",1);game.player.coins+=3;gainXP(15);game.quests.wolves.progress++;log("Wolf besiegt. Fleisch und 3 Münzen erhalten.");}else{p.hp-=7;log("Der Wolf schlägt zurück (-7 Leben).");if(p.hp<=0)die();}updateUI();draw();}
+function die(){game.player.hp=50;game.player.x=15*TILE+15;game.player.y=10*TILE+15;game.player.coins=Math.floor(game.player.coins*.8);log("Du wurdest bewusstlos und wachst im Lager auf. Ein paar Münzen gingen verloren.");notify("Du bist wieder im Lager aufgewacht.");}
+function gainXP(n){let p=game.player;p.xp+=n;while(p.xp>=p.xpNeed){p.xp-=p.xpNeed;p.level++;p.xpNeed=Math.floor(p.xpNeed*1.45);p.maxHp+=12;p.hp=p.maxHp;p.damage+=2;log(`Levelaufstieg! Du bist jetzt Stufe ${p.level}.`);notify("LEVEL UP!");}}
+function eatFood(){if(spend("berry",1)){game.player.hp=Math.min(game.player.maxHp,game.player.hp+18);log("Du isst ein paar Beeren (+18 Leben).");}else if(spend("meat",1)){game.player.hp=Math.min(game.player.maxHp,game.player.hp+35);log("Du isst gebratenes Fleisch (+35 Leben).");}else{notify("Du hast nichts Essbares.");return;}updateUI();}
+function rest(){let p=game.player;if(tileAt(p.x,p.y)==="water"){notify("Hier kannst du nicht rasten.");return;}p.hp=Math.min(p.maxHp,p.hp+25);p.st=p.maxSt;game.time+=90;log("Du rastest eine Weile. Leben und Ausdauer regeneriert.");updateUI();}
+function craft(recipe){let recipes={sword:{cost:{wood:5,stone:3},out:"sword",n:1,label:"Holzschwert"},potion:{cost:{herb:2,berry:2},out:"potion",n:1,label:"Heiltrank"},camp:{cost:{wood:8,stone:4,fiber:3},out:"camp",n:1,label:"Lagerfeuer"}};let r=recipes[recipe];for(let [k,n] of Object.entries(r.cost)){if((game.inventory[k]||0)<n){notify("Materialien fehlen.");return;}}Object.entries(r.cost).forEach(([k,n])=>spend(k,n));if(r.out==="camp"){game.player.hp=Math.min(game.player.maxHp,game.player.hp+35);game.player.st=game.player.maxSt;log("Du errichtest ein Lagerfeuer und ruhst dich aus.");}else{addItem(r.out,r.n);if(recipe==="sword")game.player.damage+=4;log(`${r.label} hergestellt.`);}updateUI();openModal("craft");}
+function usePotion(){if(spend("potion",1)){game.player.hp=Math.min(game.player.maxHp,game.player.hp+55);notify("Heiltrank verwendet.");updateUI();}else notify("Kein Heiltrank vorhanden.");}
+function openModal(type){if(!game)return;let c=document.getElementById("modalcontent");if(type==="inventory"){c.innerHTML="<h2>Inventar & Ausrüstung</h2><div class='modalgrid'>"+Object.entries(defs).filter(([k])=>k!=="coin").map(([k,d])=>`<div class="modalcard"><b>${d.icon} ${d.name}</b><p>Im Besitz: ${game.inventory[k]||0}</p>${k==="potion"?'<button onclick="usePotion()">Benutzen</button>':""}</div>`).join("")+"</div>";}
+ if(type==="craft"){c.innerHTML=`<h2>Werkbank</h2><div class="modalgrid"><div class="modalcard"><b>🗡️ Holzschwert</b><p>5 Holz + 3 Stein. Erhöht deinen Angriff dauerhaft.</p><button onclick="craft('sword')">Herstellen</button></div><div class="modalcard"><b>🧪 Heiltrank</b><p>2 Kräuter + 2 Beeren. Heilt 55 Leben.</p><button onclick="craft('potion')">Herstellen</button></div><div class="modalcard"><b>🔥 Lagerfeuer</b><p>8 Holz + 4 Stein + 3 Fasern. Erholt dich.</p><button onclick="craft('camp')">Errichten</button></div></div>`;}
+ if(type==="quests"){let a=game.quests.gather,b=game.quests.wolves;c.innerHTML=`<h2>Aufträge</h2><div class="modalcard"><b>🌲 Sammler der Lichtung</b><p>Sammle insgesamt 10 Holz, Stein oder Kräuter. Fortschritt: ${Math.min(10,a.progress)}/10</p>${a.done?"<b>Abgeschlossen ✓</b>":'<button onclick="claimQuest(\'gather\')">Belohnung prüfen</button>'}</div><br><div class="modalcard"><b>🐺 Wolfsproblem</b><p>Besiege 3 Wölfe. Fortschritt: ${Math.min(3,b.progress)}/3</p>${b.done?"<b>Abgeschlossen ✓</b>":'<button onclick="claimQuest(\'wolves\')">Belohnung prüfen</button>'}</div>`;}
+ document.getElementById("modalback").style.display="flex";}
+function claimQuest(k){let q=game.quests[k],need=k==="gather"?10:3;if(q.done){notify("Schon erledigt.");return;}if(q.progress<need){notify("Aufgabe noch nicht erfüllt.");return;}q.done=true;game.player.coins+=25;gainXP(25);log("Quest abgeschlossen: +25 Münzen und 25 XP.");openModal("quests");updateUI();}
+function closeModal(){document.getElementById("modalback").style.display="none";}
+function draw(){
+ if(!game)return;ctx.clearRect(0,0,canvas.width,canvas.height);let p=game.player;let camX=Math.max(0,Math.min(WORLD_W-canvas.width,p.x-canvas.width/2)),camY=Math.max(0,Math.min(WORLD_H-canvas.height,p.y-canvas.height/2));
+ for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){let t=game.map[y][x],sx=x*TILE-camX,sy=y*TILE-camY;ctx.fillStyle=t==="water"?"#315a70":t==="sand"?"#9b8757":"#365b3d";ctx.fillRect(sx,sy,TILE,TILE);ctx.strokeStyle="#ffffff08";ctx.strokeRect(sx,sy,TILE,TILE);if(t==="water"){ctx.fillStyle="#ffffff18";ctx.fillRect(sx+5,sy+8,12,2);}}
+ for(let o of game.objects){if(!o.alive)continue;let x=o.x*TILE+15-camX,y=o.y*TILE+15-camY;if(x<-30||y<-30||x>canvas.width+30||y>canvas.height+30)continue;ctx.font="24px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";let icon={tree:"🌳",rock:"🪨",berry:"🫐",herb:"🌿",wolf:"🐺"}[o.type];ctx.fillText(icon,x,y);if(o.type==="wolf"){ctx.fillStyle="#111";ctx.fillRect(x-14,y-19,28,4);ctx.fillStyle="#d66";ctx.fillRect(x-14,y-19,28*Math.max(0,o.hp/35),4);}}
+ let px=p.x-camX,py=p.y-camY;ctx.fillStyle="#0006";ctx.beginPath();ctx.ellipse(px,py+10,11,5,0,0,Math.PI*2);ctx.fill();ctx.font="26px sans-serif";ctx.fillText("🧑‍🌾",px,py);ctx.fillStyle="#f5d58b";ctx.beginPath();ctx.arc(px,py-19,3,0,Math.PI*2);ctx.fill();
+ if(tileAt(p.x,p.y)==="water"){ctx.fillStyle="#fff";ctx.font="14px sans-serif";ctx.fillText("Zu tief!",px,py-35);}
+}
+function move(dt){let p=game.player,dx=0,dy=0;if(keys.w||keys.ArrowUp)dy--;if(keys.s||keys.ArrowDown)dy++;if(keys.a||keys.ArrowLeft)dx--;if(keys.d||keys.ArrowRight)dx++;if(dx||dy){let l=Math.hypot(dx,dy);dx/=l;dy/=l;p.dir={x:dx,y:dy};let speed=145*(keys.Shift?1.45:1);let nx=p.x+dx*speed*dt,ny=p.y+dy*speed*dt;if(tileAt(nx,ny)!=="water"){p.x=Math.max(12,Math.min(WORLD_W-12,nx));p.y=Math.max(12,Math.min(WORLD_H-12,ny));}if(keys.Shift&&p.st>0)p.st=Math.max(0,p.st-13*dt);else p.st=Math.min(p.maxSt,p.st+9*dt);}else p.st=Math.min(p.maxSt,p.st+13*dt);}
+function tick(t){let dt=Math.min(.04,(t-last)/1000||0);last=t;if(game){move(dt);game.time+=dt*3.2;if(game.time>=1440){game.time-=1440;game.day++;log(`Tag ${game.day} beginnt.`);if(Math.random()<.3){game.weather="Regen";}else game.weather="Klar";}draw();updateUI();}requestAnimationFrame(tick);}
+window.addEventListener("keydown",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;if([" ","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))e.preventDefault();keys[k]=true;if(!game||e.repeat)return;if(k==="e")interact();if(k===" ") {let o=nearObject();if(o&&o.type==="wolf")attack(o);else{let p=game.player;let target=game.objects.filter(o=>o.alive&&o.type==="wolf"&&Math.hypot(o.x*TILE+15-(p.x+p.dir.x*35),o.y*TILE+15-(p.y+p.dir.y*35))<48)[0];if(target)attack(target);}}if(k==="i")openModal("inventory");if(k==="c")openModal("craft");if(k==="q")openModal("quests");if(k==="Escape")closeModal();});
+window.addEventListener("keyup",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;});
+canvas.addEventListener("click",e=>{if(!game)return;let r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height,p=game.player;let tx=x+Math.max(0,Math.min(WORLD_W-canvas.width,p.x-canvas.width/2)),ty=y+Math.max(0,Math.min(WORLD_H-canvas.height,p.y-canvas.height/2));let o=game.objects.find(o=>o.alive&&Math.hypot(o.x*TILE+15-tx,o.y*TILE+15-ty)<25);if(o){let d=Math.hypot(o.x*TILE+15-p.x,o.y*TILE+15-p.y);if(d<65)interact();else notify("Geh näher heran.");}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&game)saveGame();});
+requestAnimationFrame(tick);
 </script>
-
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
 
 
 
