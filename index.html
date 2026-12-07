@@ -1,4 +1,290 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEA. – Eine Legende</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 8%;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+nav span {
+    color: #888;
+    font-size: 13px;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.tag {
+    color: #aaa;
+    border: 1px solid #333;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(75px, 17vw, 170px);
+    letter-spacing: -10px;
+    background: linear-gradient(120deg, #fff, #777);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: appear 1.5s ease;
+}
+
+.subtitle {
+    color: #999;
+    font-size: 17px;
+    margin-top: 20px;
+}
+
+button {
+    background: white;
+    color: black;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    margin-top: 40px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ccc;
+}
+
+section {
+    padding: 90px 10%;
+}
+
+.section-title {
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #121212;
+    border: 1px solid #252525;
+    padding: 30px;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #777;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #999;
+    line-height: 1.7;
+}
+
+.quote {
+    text-align: center;
+    font-size: clamp(25px, 5vw, 45px);
+    font-weight: bold;
+    color: #ddd;
+    padding: 100px 15%;
+}
+
+.secret {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+#message {
+    color: #aaa;
+    margin-top: 25px;
+    min-height: 30px;
+}
+
+footer {
+    text-align: center;
+    color: #555;
+    padding: 35px;
+    border-top: 1px solid #222;
+    font-size: 12px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">LEA.</div>
+    <span>OFFICIAL WEBSITE™</span>
+</nav>
+
+<div class="hero">
+    <div class="tag">EINE BESONDERE PERSON</div>
+
+    <h1>LEA.</h1>
+
+    <p class="subtitle">
+        Manche Menschen sind einfach anders.
+        Lea ist einer davon.
+    </p>
+
+    <button onclick="document.getElementById('about').scrollIntoView()">
+        Lea entdecken ↓
+    </button>
+</div>
+
+<section id="about">
+    <h2 class="section-title">Wer ist Lea eigentlich?</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>01 / Persönlichkeit</h3>
+            <p>
+                Eine Mischung aus Geheimnis, Chaos
+                und einer gewissen Portion Unberechenbarkeit.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>02 / Besonderheit</h3>
+            <p>
+                Nicht jeder versteht Lea.
+                Und vielleicht ist das auch besser so.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>03 / Legendenstatus</h3>
+            <p>
+                Nicht offiziell bestätigt.
+                Aber definitiv diskussionswürdig.
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="quote">
+    „Manche sind einfach Menschen.
+    Und dann gibt es Lea.“
+</div>
+
+<section>
+    <h2 class="section-title">Die Lea-Statistiken</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>∞</h3>
+            <p>Unberechenbarkeit</p>
+        </div>
+
+        <div class="card">
+            <h3>100%</h3>
+            <p>Lea sein</p>
+        </div>
+
+        <div class="card">
+            <h3>???</h3>
+            <p>Verbleibende Geheimnisse</p>
+        </div>
+    </div>
+</section>
+
+<div class="secret">
+    <h2>Du hast es bis hierher geschafft.</h2>
+    <p style="color:#888; margin-top:15px;">
+        Das verdient eigentlich eine Belohnung.
+    </p>
+
+    <button onclick="reveal()">Geheime Nachricht öffnen</button>
+
+    <p id="message"></p>
+</div>
+
+<footer>
+    LEA. © 2026 · Eine Website, die niemand bestellt hat.
+</footer>
+
+<script>
+const messages = [
+    "Lea, du bist offiziell eine Legende. Angeblich.",
+    "Diese Website hat mehr Aufwand als erwartet.",
+    "Es gibt viele Fragen. Lea ist eine davon.",
+    "Herzlichen Glückwunsch. Du hast das Internet durchgespielt.",
+    "Die Welt war noch nicht bereit für diese Website."
+];
+
+function reveal() {
+    const random = Math.floor(Math.random() * messages.length);
+    document.getElementById("message").textContent =
+        messages[random];
+}
+</script>
+
+</body>
+</html>
+
+
 
 
 
