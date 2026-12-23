@@ -1,129 +1,786 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOCTURNE — Astronomische Uhr</title>
+
 <style>
 :root{
-  --bg:#070910; --panel:#101522; --gold:#c8aa72; --gold-soft:#8e7952;
-  --ivory:#f0e9d8; --muted:#8d98ad; --line:#283044; --blue:#8ea7d8;
+  --bg:#070910;
+  --panel:#101522;
+  --gold:#c8aa72;
+  --gold-soft:#8e7952;
+  --ivory:#f0e9d8;
+  --muted:#8d98ad;
+  --line:#283044;
+  --blue:#8ea7d8;
 }
+
 *{box-sizing:border-box}
+
 body{
-  margin:0;min-height:100vh;color:var(--ivory);
+  margin:0;
+  min-height:100vh;
+  color:var(--ivory);
   background:radial-gradient(ellipse at 50% 15%,#182035 0%,#0a0d17 42%,#05060a 100%);
   font-family:Georgia,"Times New Roman",serif;
 }
+
 main{width:min(1100px,94vw);margin:auto;padding:35px 0 55px}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff15;padding:0 2px 20px}
-.brand{font-size:12px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase}
-.header-note{font:10px/1.5 Arial,sans-serif;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ffffff15;
+  padding:0 2px 20px
+}
+
+.brand{
+  font-size:12px;
+  letter-spacing:.35em;
+  color:var(--gold);
+  text-transform:uppercase
+}
+
+.header-note{
+  font:10px/1.5 Arial,sans-serif;
+  letter-spacing:.18em;
+  color:var(--muted);
+  text-transform:uppercase
+}
+
 .hero{text-align:center;padding:35px 0 22px}
-h1{font-size:clamp(25px,4vw,39px);font-weight:normal;letter-spacing:.12em;margin:0 0 10px}
-.subtitle{font:11px Arial,sans-serif;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
-.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:26px;align-items:center}
-.watch-card,.moon-card,.metrics{background:linear-gradient(145deg,#141a29,#0c101a);border:1px solid #ffffff13;border-radius:20px;box-shadow:0 25px 70px #0007}
+
+h1{
+  font-size:clamp(25px,4vw,39px);
+  font-weight:normal;
+  letter-spacing:.12em;
+  margin:0 0 10px
+}
+
+.subtitle{
+  font:11px Arial,sans-serif;
+  letter-spacing:.2em;
+  color:var(--muted);
+  text-transform:uppercase
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);
+  gap:26px;
+  align-items:center
+}
+
+.watch-card,.moon-card,.metrics{
+  background:linear-gradient(145deg,#141a29,#0c101a);
+  border:1px solid #ffffff13;
+  border-radius:20px;
+  box-shadow:0 25px 70px #0007
+}
+
 .watch-card{padding:25px 20px 22px;text-align:center}
-.watch{width:min(72vw,470px);aspect-ratio:1;margin:0 auto 20px;position:relative;border-radius:50%;
- background:radial-gradient(circle,#111827 0 58%,#090c14 59% 67%,#1b2232 68% 71%,#080b12 72% 100%);
- border:2px solid #4d4b44;box-shadow:inset 0 0 0 7px #0b0d13,inset 0 0 30px #000,0 0 0 5px #171b25,0 0 35px #0a0d17}
-.watch:before{content:"";position:absolute;inset:5%;border-radius:50%;border:1px solid #c8aa7233}
+
+.watch{
+  width:min(72vw,470px);
+  aspect-ratio:1;
+  margin:0 auto 20px;
+  position:relative;
+  border-radius:50%;
+  background:radial-gradient(circle,#111827 0 58%,#090c14 59% 67%,#1b2232 68% 71%,#080b12 72% 100%);
+  border:2px solid #4d4b44;
+  box-shadow:inset 0 0 0 7px #0b0d13,inset 0 0 30px #000,0 0 0 5px #171b25,0 0 35px #0a0d17
+}
+
+.watch:before{
+  content:"";
+  position:absolute;
+  inset:5%;
+  border-radius:50%;
+  border:1px solid #c8aa7233
+}
+
 .ticks,.numbers{position:absolute;inset:0}
-.tick{position:absolute;left:50%;top:5%;width:1px;height:7px;background:#777e8d;transform-origin:50% 100%}
+
+.tick{
+  position:absolute;
+  left:50%;
+  top:5%;
+  width:1px;
+  height:7px;
+  background:#777e8d;
+  transform-origin:50% 100%
+}
+
 .tick.major{height:13px;width:2px;background:var(--gold)}
-.number{position:absolute;transform:translate(-50%,-50%);font-size:clamp(15px,2.4vw,23px);color:#e5ddcb;text-shadow:0 1px 5px #000}
-.brandmark{position:absolute;top:31%;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.25em;color:var(--gold);white-space:nowrap}
-.submark{position:absolute;top:36%;left:50%;transform:translateX(-50%);font:8px Arial,sans-serif;letter-spacing:.2em;color:#818ba0}
-.hand{position:absolute;left:50%;top:50%;border-radius:8px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg)}
-.hour{height:24%;width:6px;top:26%;background:linear-gradient(90deg,#9c8557,#f3dfaa,#9c8557);box-shadow:0 0 2px #000}
-.minute{height:34%;width:3px;top:16%;background:linear-gradient(90deg,#b29a68,#fff0c5,#b29a68)}
-.second{height:39%;width:1px;top:11%;background:#c66f65}
-.second:after{content:"";position:absolute;bottom:-12px;left:-3px;width:7px;height:7px;border-radius:50%;background:#c66f65}
-.centerpin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #f3dfaa;box-shadow:0 0 0 4px #c8aa7220}
-.digital{font:clamp(25px,4vw,35px) Arial,sans-serif;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:#f0e9d8}
-.date{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.1em;margin-top:8px;text-transform:uppercase}
+
+.number{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  font-size:clamp(15px,2.4vw,23px);
+  color:#e5ddcb;
+  text-shadow:0 1px 5px #000
+}
+
+.brandmark{
+  position:absolute;
+  top:31%;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:10px;
+  letter-spacing:.25em;
+  color:var(--gold);
+  white-space:nowrap
+}
+
+.submark{
+  position:absolute;
+  top:36%;
+  left:50%;
+  transform:translateX(-50%);
+  font:8px Arial,sans-serif;
+  letter-spacing:.2em;
+  color:#818ba0
+}
+
+.hand{
+  position:absolute;
+  left:50%;
+  top:50%;
+  border-radius:8px;
+  transform-origin:50% 100%;
+  transform:translateX(-50%) rotate(0deg)
+}
+
+.hour{
+  height:24%;
+  width:6px;
+  top:26%;
+  background:linear-gradient(90deg,#9c8557,#f3dfaa,#9c8557);
+  box-shadow:0 0 2px #000
+}
+
+.minute{
+  height:34%;
+  width:3px;
+  top:16%;
+  background:linear-gradient(90deg,#b29a68,#fff0c5,#b29a68)
+}
+
+.second{
+  height:39%;
+  width:1px;
+  top:11%;
+  background:#c66f65
+}
+
+.second:after{
+  content:"";
+  position:absolute;
+  bottom:-12px;
+  left:-3px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#c66f65
+}
+
+.centerpin{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--gold);
+  border:2px solid #f3dfaa;
+  box-shadow:0 0 0 4px #c8aa7220
+}
+
+.digital{
+  font:clamp(25px,4vw,35px) Arial,sans-serif;
+  letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;
+  color:#f0e9d8
+}
+
+.date{
+  font:11px Arial,sans-serif;
+  color:var(--muted);
+  letter-spacing:.1em;
+  margin-top:8px;
+  text-transform:uppercase
+}
+
 .side{display:flex;flex-direction:column;gap:18px}
+
 .moon-card{padding:25px 23px}
-.card-label{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+
+.card-label{
+  font:10px Arial,sans-serif;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold)
+}
+
 .moon-row{display:flex;align-items:center;gap:22px;margin:22px 0 14px}
-.moon{width:105px;height:105px;flex:none;border-radius:50%;position:relative;overflow:hidden;background:#d9dce6;box-shadow:0 0 25px #aab9e533}
-.moon-shadow{position:absolute;inset:0;border-radius:50%;background:#090d18}
+
+.moon{
+  width:105px;
+  height:105px;
+  flex:none;
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+  background:#d9dce6;
+  box-shadow:0 0 25px #aab9e533
+}
+
+.moon-shadow{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:#090d18
+}
+
 .moon-name{font-size:24px;margin-bottom:8px}
-.moon-desc{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
-.moon-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:17px}
-.stat-label{font:9px Arial,sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+
+.moon-desc{
+  font:12px/1.6 Arial,sans-serif;
+  color:var(--muted)
+}
+
+.moon-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  border-top:1px solid var(--line);
+  padding-top:17px
+}
+
+.stat-label{
+  font:9px Arial,sans-serif;
+  letter-spacing:.12em;
+  color:var(--muted);
+  text-transform:uppercase
+}
+
 .stat-value{font-size:19px;margin-top:6px;color:var(--ivory)}
+
 .metrics{margin-top:24px;padding:24px}
-.metrics-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+
+.metrics-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px
+}
+
 .metrics-title{font-size:21px}
-.live{font:9px Arial,sans-serif;color:#7ebc9a;letter-spacing:.15em}
+
+.live{
+  font:9px Arial,sans-serif;
+  color:#7ebc9a;
+  letter-spacing:.15em
+}
+
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.metric{padding:15px;background:#080c14;border:1px solid #ffffff0e;border-radius:12px}
-.metric-label{font:9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.metric-value{font:21px Arial,sans-serif;margin:12px 0 8px;font-variant-numeric:tabular-nums}
+
+.metric{
+  padding:15px;
+  background:#080c14;
+  border:1px solid #ffffff0e;
+  border-radius:12px
+}
+
+.metric-label{
+  font:9px Arial,sans-serif;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted)
+}
+
+.metric-value{
+  font:21px Arial,sans-serif;
+  margin:12px 0 8px;
+  font-variant-numeric:tabular-nums
+}
+
 .track{height:2px;background:#283044;overflow:hidden}
-.track span{display:block;height:100%;background:linear-gradient(90deg,var(--gold-soft),var(--gold))}
-footer{text-align:center;padding-top:25px;color:#586174;font:9px Arial,sans-serif;letter-spacing:.17em}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.watch-card{padding:20px 10px}}
+
+.track span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--gold-soft),var(--gold))
+}
+
+footer{
+  text-align:center;
+  padding-top:25px;
+  color:#586174;
+  font:9px Arial,sans-serif;
+  letter-spacing:.17em
+}
+
+/* SONNE BEI DER 12 */
+
+.sun-trigger{
+  position:absolute;
+  left:50%;
+  top:10%;
+  transform:translate(-50%,-50%);
+  width:32px;
+  height:32px;
+  border:1px solid #c8aa7270;
+  border-radius:50%;
+  background:radial-gradient(circle,#f3dfaa 0%,#c8aa72 35%,#171b25 78%);
+  color:#fff3cc;
+  font-size:23px;
+  line-height:1;
+  cursor:pointer;
+  z-index:5;
+  box-shadow:0 0 15px #c8aa7250;
+  transition:transform .35s ease,box-shadow .35s ease;
+  padding:0;
+  display:grid;
+  place-items:center
+}
+
+.sun-trigger:hover{
+  transform:translate(-50%,-50%) scale(1.18);
+  box-shadow:0 0 28px #e8c77d90
+}
+
+/* LEAS GEHEIMES FENSTER */
+
+.lea-overlay{
+  position:fixed;
+  inset:0;
+  background:#03050be8;
+  backdrop-filter:blur(12px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .45s ease,visibility .45s ease;
+  z-index:1000
+}
+
+.lea-overlay.open{
+  opacity:1;
+  visibility:visible
+}
+
+.lea-window{
+  position:relative;
+  width:min(460px,100%);
+  padding:52px 35px;
+  text-align:center;
+  background:linear-gradient(145deg,#171d2c,#090c14);
+  border:1px solid #c8aa7250;
+  border-radius:22px;
+  box-shadow:0 30px 100px #000a;
+  transform:translateY(20px) scale(.97);
+  transition:transform .45s ease
+}
+
+.lea-overlay.open .lea-window{
+  transform:translateY(0) scale(1)
+}
+
+.lea-window:before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid #c8aa7218;
+  border-radius:15px;
+  pointer-events:none
+}
+
+.lea-symbol{
+  color:var(--gold);
+  font-size:34px;
+  margin-bottom:25px;
+  text-shadow:0 0 20px #c8aa7250
+}
+
+.lea-eyebrow{
+  font:10px Arial,sans-serif;
+  letter-spacing:.3em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:20px
+}
+
+.lea-title{
+  font-size:32px;
+  font-weight:normal;
+  letter-spacing:.08em;
+  margin:0 0 25px
+}
+
+.lea-message{
+  font-size:16px;
+  line-height:1.9;
+  color:#d3ccbd
+}
+
+.lea-divider{
+  width:50px;
+  height:1px;
+  background:var(--gold);
+  margin:30px auto
+}
+
+.lea-signature{
+  font-size:19px;
+  color:var(--gold);
+  font-style:italic
+}
+
+.lea-close{
+  position:absolute;
+  right:23px;
+  top:18px;
+  border:none;
+  background:none;
+  color:#8d98ad;
+  font-size:25px;
+  cursor:pointer;
+  transition:color .3s;
+  z-index:2
+}
+
+.lea-close:hover{color:var(--gold)}
+
+@media(max-width:760px){
+  .layout{grid-template-columns:1fr}
+  .side{display:grid;grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .watch-card{padding:20px 10px}
+  .lea-window{padding:48px 25px}
+  .lea-message{font-size:15px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .lea-overlay,.lea-window,.sun-trigger{transition:none}
+}
 </style>
 </head>
+
 <body>
 <main>
-<header><div class="brand">NOCTURNE · Horology</div><div class="header-note">Live local time<br>Precision in every moment</div></header>
-<section class="hero"><h1>THE COSMIC TIMEPIECE</h1><div class="subtitle">Zeit · Mond · Bewegung</div></section>
+
+<header>
+  <div class="brand">NOCTURNE · Horology</div>
+  <div class="header-note">Live local time<br>Precision in every moment</div>
+</header>
+
+<section class="hero">
+  <h1>THE COSMIC TIMEPIECE</h1>
+  <div class="subtitle">Zeit · Mond · Bewegung</div>
+</section>
+
 <section class="layout">
+
   <div class="watch-card">
-    <div class="watch" id="watch"><div class="ticks" id="ticks"></div><div class="numbers" id="numbers"></div>
-      <div class="brandmark">NOCTURNE</div><div class="submark">ASTRONOMICAL EDITION</div>
-      <div class="hand hour" id="hour"></div><div class="hand minute" id="minute"></div><div class="hand second" id="second"></div><div class="centerpin"></div>
+    <div class="watch" id="watch">
+
+      <div class="ticks" id="ticks"></div>
+      <div class="numbers" id="numbers"></div>
+
+      <!-- Die klickbare Sonne -->
+      <button class="sun-trigger" id="sunTrigger" aria-label="Ein kleines Geheimnis für Lea" title="Ein kleines Geheimnis">☼</button>
+
+      <div class="brandmark">NOCTURNE</div>
+      <div class="submark">ASTRONOMICAL EDITION</div>
+
+      <div class="hand hour" id="hour"></div>
+      <div class="hand minute" id="minute"></div>
+      <div class="hand second" id="second"></div>
+      <div class="centerpin"></div>
+
     </div>
-    <div class="digital" id="digital">00:00:00</div><div class="date" id="date">Loading local time</div>
+
+    <div class="digital" id="digital">00:00:00</div>
+    <div class="date" id="date">Loading local time</div>
   </div>
+
   <div class="side">
+
     <div class="moon-card">
       <div class="card-label">Current lunar phase</div>
-      <div class="moon-row"><div class="moon"><div class="moon-shadow" id="moonShadow"></div></div><div><div class="moon-name" id="moonName">Moon phase</div><div class="moon-desc" id="moonDesc">The moon's monthly orbit</div></div></div>
-      <div class="moon-stats"><div><div class="stat-label">Illumination</div><div class="stat-value" id="illum">—</div></div><div><div class="stat-label">Moon age</div><div class="stat-value" id="age">—</div></div></div>
+
+      <div class="moon-row">
+        <div class="moon">
+          <div class="moon-shadow" id="moonShadow"></div>
+        </div>
+
+        <div>
+          <div class="moon-name" id="moonName">Moon phase</div>
+          <div class="moon-desc" id="moonDesc">The moon's monthly orbit</div>
+        </div>
+      </div>
+
+      <div class="moon-stats">
+        <div>
+          <div class="stat-label">Illumination</div>
+          <div class="stat-value" id="illum">—</div>
+        </div>
+
+        <div>
+          <div class="stat-label">Moon age</div>
+          <div class="stat-value" id="age">—</div>
+        </div>
+      </div>
     </div>
-    <div class="moon-card"><div class="card-label">A moment in time</div><div class="moon-desc" style="margin-top:17px">Every second is part of a larger cycle. A day turns, the moon moves, and the year slowly unfolds.</div><div class="moon-stats"><div><div class="stat-label">Week</div><div class="stat-value" id="week">—</div></div><div><div class="stat-label">Day of year</div><div class="stat-value" id="doy">—</div></div></div></div>
+
+    <div class="moon-card">
+      <div class="card-label">A moment in time</div>
+
+      <div class="moon-desc" style="margin-top:17px">
+        Every second is part of a larger cycle. A day turns, the moon moves, and the year slowly unfolds.
+      </div>
+
+      <div class="moon-stats">
+        <div>
+          <div class="stat-label">Week</div>
+          <div class="stat-value" id="week">—</div>
+        </div>
+
+        <div>
+          <div class="stat-label">Day of year</div>
+          <div class="stat-value" id="doy">—</div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
-<section class="metrics"><div class="metrics-head"><div class="metrics-title">Cycles in motion</div><div class="live">● LIVE · UPDATING</div></div>
-<div class="grid" id="grid"></div></section>
-<footer>LOCAL SYSTEM TIME · APPROXIMATE ASTRONOMICAL MOON PHASE · NOCTURNE</footer>
+
+<section class="metrics">
+  <div class="metrics-head">
+    <div class="metrics-title">Cycles in motion</div>
+    <div class="live">● LIVE · UPDATING</div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer>
+  LOCAL SYSTEM TIME · APPROXIMATE ASTRONOMICAL MOON PHASE · NOCTURNE
+</footer>
+
 </main>
+
+<!-- LEAS PERSÖNLICHES FENSTER -->
+
+<div class="lea-overlay" id="leaOverlay" role="dialog" aria-modal="true" aria-labelledby="leaTitle">
+
+  <div class="lea-window">
+
+    <button class="lea-close" id="leaClose" aria-label="Fenster schließen">×</button>
+
+    <div class="lea-symbol">☼</div>
+
+    <div class="lea-eyebrow">A little secret in time</div>
+
+    <h2 class="lea-title" id="leaTitle">Für Lea</h2>
+
+    <div class="lea-message">
+      Es gibt Dinge, die machen einen Tag<br>
+      ein kleines bisschen schöner.<br><br>
+
+      Manchmal ist es einfach ein Mensch,<br>
+      mit dem sich selbst ein ganz normaler<br>
+      Moment besonders anfühlt.<br><br>
+
+      Und ich wollte, dass du weißt,<br>
+      dass du so jemand für mich bist.
+    </div>
+
+    <div class="lea-divider"></div>
+
+    <div class="lea-signature">Für dich. ♡</div>
+
+  </div>
+</div>
+
 <script>
-const ticks=document.getElementById('ticks'), numbers=document.getElementById('numbers');
-for(let i=0;i<60;i++){let t=document.createElement('div');t.className='tick'+(i%5===0?' major':'');t.style.transform=`translateX(-50%) rotate(${i*6}deg)`;t.style.transformOrigin='50% 100%';ticks.appendChild(t)}
-for(let n=1;n<=12;n++){let e=document.createElement('div');e.className='number';e.textContent=n;let a=n*Math.PI/6;e.style.left=`${50+Math.sin(a)*39}%`;e.style.top=`${50-Math.cos(a)*39}%`;numbers.appendChild(e)}
-const fmt=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-const dateFmt=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
-const cycle=29.530588853, knownNewMoon=Date.UTC(2000,0,6,18,14);
-const phases=['Neumond','Zunehmende Sichel','Erstes Viertel','Zunehmender Mond','Vollmond','Abnehmender Mond','Letztes Viertel','Abnehmende Sichel'];
+const ticks=document.getElementById('ticks');
+const numbers=document.getElementById('numbers');
+
+for(let i=0;i<60;i++){
+  let t=document.createElement('div');
+  t.className='tick'+(i%5===0?' major':'');
+  t.style.transform=`translateX(-50%) rotate(${i*6}deg)`;
+  t.style.transformOrigin='50% 100%';
+  ticks.appendChild(t);
+}
+
+for(let n=1;n<=12;n++){
+  let e=document.createElement('div');
+  e.className='number';
+  e.textContent=n;
+  let a=n*Math.PI/6;
+  e.style.left=`${50+Math.sin(a)*39}%`;
+  e.style.top=`${50-Math.cos(a)*39}%`;
+  numbers.appendChild(e);
+}
+
+const fmt=new Intl.DateTimeFormat('de-DE',{
+  hour:'2-digit',
+  minute:'2-digit',
+  second:'2-digit',
+  hour12:false
+});
+
+const dateFmt=new Intl.DateTimeFormat('de-DE',{
+  weekday:'long',
+  day:'2-digit',
+  month:'long',
+  year:'numeric'
+});
+
+const cycle=29.530588853;
+const knownNewMoon=Date.UTC(2000,0,6,18,14);
+
+const phases=[
+  'Neumond',
+  'Zunehmende Sichel',
+  'Erstes Viertel',
+  'Zunehmender Mond',
+  'Vollmond',
+  'Abnehmender Mond',
+  'Letztes Viertel',
+  'Abnehmende Sichel'
+];
+
 function update(){
- const now=new Date(),ms=now.getMilliseconds(),s=now.getSeconds()+ms/1000,m=now.getMinutes()+s/60,h=now.getHours()%12+m/60;
+
+ const now=new Date();
+ const ms=now.getMilliseconds();
+ const s=now.getSeconds()+ms/1000;
+ const m=now.getMinutes()+s/60;
+ const h=now.getHours()%12+m/60;
+
  document.getElementById('second').style.transform=`translateX(-50%) rotate(${s*6}deg)`;
  document.getElementById('minute').style.transform=`translateX(-50%) rotate(${m*6}deg)`;
  document.getElementById('hour').style.transform=`translateX(-50%) rotate(${h*30}deg)`;
- document.getElementById('digital').textContent=fmt.format(now);document.getElementById('date').textContent=dateFmt.format(now);
- const days=(now.getTime()-knownNewMoon)/86400000,age=((days%cycle)+cycle)%cycle,phase=age/cycle,illum=(1-Math.cos(phase*2*Math.PI))/2;
- let idx=Math.round(phase*8)%8;document.getElementById('moonName').textContent=phases[idx];
- document.getElementById('moonDesc').textContent=`Lunar cycle · ${age.toFixed(1)} days after new moon`;
- document.getElementById('illum').textContent=Math.round(illum*100)+'%';document.getElementById('age').textContent=age.toFixed(1)+' days';
- // Shadow shape/position approximates waxing and waning crescent and gibbous phases
- const shadow=document.getElementById('moonShadow');let offset=(phase<.5?1:-1)*(Math.abs(phase-.5)*2);
- shadow.style.transform=`translateX(${offset*100}%)`;shadow.style.opacity=String(Math.max(.05,1-illum));
- const start=new Date(now.getFullYear(),0,0),doy=Math.floor((now-start)/86400000);
- const jan4=new Date(now.getFullYear(),0,4),week=Math.ceil((((now-jan4)/86400000)+jan4.getDay()+1)/7);
- document.getElementById('week').textContent='W '+String(week).padStart(2,'0');document.getElementById('doy').textContent=doy+' / '+(new Date(now.getFullYear(),11,31).getDate()===31?((now.getFullYear()%4===0&&now.getFullYear()%100!==0)||now.getFullYear()%400===0)?366:365:365);
- const sec=now.getSeconds()+ms/1000,min=now.getMinutes()+sec/60,hr=now.getHours()+min/60,day=hr/24,weekp=(now.getDay()+day)/7,monthp=(now.getDate()-1+day)/(new Date(now.getFullYear(),now.getMonth()+1,0).getDate()),yearp=(doy-1+day)/((new Date(now.getFullYear(),11,31).getDate()===31&&((now.getFullYear()%4===0&&now.getFullYear()%100!==0)||now.getFullYear()%400===0))?366:365);
- const data=[['Seconds / minute',`${Math.floor(sec)} / 60`,sec/60],['Minutes / hour',`${Math.floor(min)} / 60`,min/60],['Hours / day',`${Math.floor(hr)} / 24`,hr/24],['Days / week',`${now.getDay()} / 7`,weekp],['Days / month',`${now.getDate()} / ${new Date(now.getFullYear(),now.getMonth()+1,0).getDate()}`,monthp],['Days / year',`${doy} / ${((now.getFullYear()%4===0&&now.getFullYear()%100!==0)||now.getFullYear()%400===0)?366:365}`,yearp],['Moon cycle',`${age.toFixed(1)} / 29.5 d`,phase],['Year elapsed',`${(yearp*100).toFixed(1)}%`,yearp]];
- document.getElementById('grid').innerHTML=data.map(x=>`<div class="metric"><div class="metric-label">${x[0]}</div><div class="metric-value">${x[1]}</div><div class="track"><span style="width:${Math.max(0,Math.min(100,x[2]*100))}%"></span></div></div>`).join('');
+
+ document.getElementById('digital').textContent=fmt.format(now);
+ document.getElementById('date').textContent=dateFmt.format(now);
+
+ const days=(now.getTime()-knownNewMoon)/86400000;
+ const age=((days%cycle)+cycle)%cycle;
+ const phase=age/cycle;
+ const illum=(1-Math.cos(phase*2*Math.PI))/2;
+
+ let idx=Math.round(phase*8)%8;
+
+ document.getElementById('moonName').textContent=phases[idx];
+
+ document.getElementById('moonDesc').textContent=
+ `Lunar cycle · ${age.toFixed(1)} days after new moon`;
+
+ document.getElementById('illum').textContent=Math.round(illum*100)+'%';
+ document.getElementById('age').textContent=age.toFixed(1)+' days';
+
+ const shadow=document.getElementById('moonShadow');
+ let offset=(phase<.5?1:-1)*(Math.abs(phase-.5)*2);
+
+ shadow.style.transform=`translateX(${offset*100}%)`;
+ shadow.style.opacity=String(Math.max(.05,1-illum));
+
+ const start=new Date(now.getFullYear(),0,0);
+ const doy=Math.floor((now-start)/86400000);
+
+ const jan4=new Date(now.getFullYear(),0,4);
+ const week=Math.ceil((((now-jan4)/86400000)+jan4.getDay()+1)/7);
+
+ document.getElementById('week').textContent='W '+String(week).padStart(2,'0');
+
+ const yearDays=((now.getFullYear()%4===0&&now.getFullYear()%100!==0)||now.getFullYear()%400===0)?366:365;
+
+ document.getElementById('doy').textContent=doy+' / '+yearDays;
+
+ const sec=now.getSeconds()+ms/1000;
+ const min=now.getMinutes()+sec/60;
+ const hr=now.getHours()+min/60;
+
+ const day=hr/24;
+ const weekp=(now.getDay()+day)/7;
+
+ const monthp=(now.getDate()-1+day)/
+ (new Date(now.getFullYear(),now.getMonth()+1,0).getDate());
+
+ const yearp=(doy-1+day)/yearDays;
+
+ const data=[
+  ['Seconds / minute',`${Math.floor(sec)} / 60`,sec/60],
+  ['Minutes / hour',`${Math.floor(min)} / 60`,min/60],
+  ['Hours / day',`${Math.floor(hr)} / 24`,hr/24],
+  ['Days / week',`${now.getDay()} / 7`,weekp],
+  ['Days / month',`${now.getDate()} / ${new Date(now.getFullYear(),now.getMonth()+1,0).getDate()}`,monthp],
+  ['Days / year',`${doy} / ${yearDays}`,yearp],
+  ['Moon cycle',`${age.toFixed(1)} / 29.5 d`,phase],
+  ['Year elapsed',`${(yearp*100).toFixed(1)}%`,yearp]
+ ];
+
+ document.getElementById('grid').innerHTML=data.map(x=>
+ `<div class="metric">
+   <div class="metric-label">${x[0]}</div>
+   <div class="metric-value">${x[1]}</div>
+   <div class="track">
+     <span style="width:${Math.max(0,Math.min(100,x[2]*100))}%"></span>
+   </div>
+ </div>`
+ ).join('');
 }
-update();requestAnimationFrame(function loop(){update();requestAnimationFrame(loop)});
+
+update();
+
+requestAnimationFrame(function loop(){
+ update();
+ requestAnimationFrame(loop);
+});
+
+/* LEA EASTER EGG */
+
+const sunTrigger=document.getElementById('sunTrigger');
+const leaOverlay=document.getElementById('leaOverlay');
+const leaClose=document.getElementById('leaClose');
+
+sunTrigger.addEventListener('click',()=>{
+  leaOverlay.classList.add('open');
+});
+
+leaClose.addEventListener('click',()=>{
+  leaOverlay.classList.remove('open');
+});
+
+leaOverlay.addEventListener('click',e=>{
+  if(e.target===leaOverlay){
+    leaOverlay.classList.remove('open');
+  }
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    leaOverlay.classList.remove('open');
+  }
+});
 </script>
-</body></html>
+
+</body>
+</html>
+
 
 
 
