@@ -1,1114 +1,129 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EMBERWILD 0.2 – The Living World</title>
-
+<title>NOCTURNE — Astronomische Uhr</title>
 <style>
+:root{
+  --bg:#070910; --panel:#101522; --gold:#c8aa72; --gold-soft:#8e7952;
+  --ivory:#f0e9d8; --muted:#8d98ad; --line:#283044; --blue:#8ea7d8;
+}
 *{box-sizing:border-box}
 body{
- margin:0;background:#101713;color:#edf2eb;
- font-family:Arial,sans-serif;overflow:hidden
+  margin:0;min-height:100vh;color:var(--ivory);
+  background:radial-gradient(ellipse at 50% 15%,#182035 0%,#0a0d17 42%,#05060a 100%);
+  font-family:Georgia,"Times New Roman",serif;
 }
-header{
- height:55px;background:#101b14;border-bottom:1px solid #354638;
- display:flex;align-items:center;justify-content:space-between;
- padding:0 20px;position:relative;z-index:5
-}
-.logo{font-size:21px;font-weight:900;letter-spacing:3px}
-.logo span{color:#d5b36c}
-header small{color:#9eae9f}
-main{display:grid;grid-template-columns:1fr 280px;height:calc(100vh - 55px)}
-#gameArea{position:relative;min-width:0;background:#1a2a20}
-canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
-#hud{
- position:absolute;top:12px;left:12px;right:12px;
- display:flex;gap:8px;flex-wrap:wrap;pointer-events:none
-}
-.stat{
- background:#101a15dd;border:1px solid #52634e;
- border-radius:8px;padding:8px 11px;font-size:12px
-}
-#minimap{
- position:absolute;right:12px;top:65px;
- width:145px;height:145px;border:2px solid #a6b69b;
- background:#101713;border-radius:8px
-}
-#hint{
- position:absolute;bottom:12px;left:12px;
- background:#101a15dd;padding:10px;border-radius:8px;
- font-size:12px;color:#c5d0c4
-}
-aside{
- background:#142019;border-left:1px solid #354638;
- padding:15px;overflow-y:auto
-}
-h2{font-size:13px;color:#d5b36c;text-transform:uppercase;letter-spacing:1px}
-.panel{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #344537}
-.bar{height:9px;background:#344337;border-radius:10px;margin:5px 0 10px;overflow:hidden}
-.fill{height:100%;transition:width .2s}
-.hp{background:#d85e5e}.food{background:#d6a64f}
-.water{background:#5eafe0}.stamina{background:#82c27c}
-button{
- background:#263c2d;color:white;border:1px solid #52694e;
- border-radius:7px;padding:9px;cursor:pointer;font-weight:bold
-}
-button:hover{background:#3a5940}
-.buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-#items{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.item{background:#1d3024;padding:7px;border-radius:6px;font-size:12px}
-#log{height:125px;overflow-y:auto;font-size:12px;color:#b9c8b9}
-#log p{margin:5px 0}
-.modal{
- display:none;position:fixed;inset:0;background:#000b;
- align-items:center;justify-content:center;z-index:10;padding:15px
-}
-.modalbox{
- background:#17251c;border:1px solid #64795b;
- border-radius:14px;padding:22px;width:min(550px,100%);
- max-height:85vh;overflow-y:auto
-}
-.modalbox h2{font-size:20px}
-.recipe{background:#23382a;padding:12px;border-radius:8px;margin:9px 0}
-.recipe p{color:#b4c4b5;font-size:12px}
-#toast{
- position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
- background:#e1c27e;color:#172019;padding:10px 18px;
- border-radius:20px;font-weight:bold;opacity:0;
- transition:.2s;pointer-events:none;z-index:20
-}
-#start{
- position:fixed;inset:0;z-index:30;
- display:flex;align-items:center;justify-content:center;
- background:linear-gradient(#07110de8,#07110df5),
- radial-gradient(circle,#426348,#101713)
-}
-.startbox{
- width:min(600px,90%);text-align:center;
- background:#142019;border:1px solid #60775b;
- border-radius:18px;padding:35px
-}
-.startbox h1{font-size:55px;letter-spacing:5px;margin:0}
-.startbox h1 span{color:#d5b36c}
-.startbox p{color:#aebdad;line-height:1.6}
-.startbox button{margin:8px}
-@media(max-width:850px){
- main{grid-template-columns:1fr;grid-template-rows:1fr 230px}
- aside{border-left:0;border-top:1px solid #354638}
- #minimap{width:105px;height:105px}
-}
+main{width:min(1100px,94vw);margin:auto;padding:35px 0 55px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff15;padding:0 2px 20px}
+.brand{font-size:12px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase}
+.header-note{font:10px/1.5 Arial,sans-serif;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.hero{text-align:center;padding:35px 0 22px}
+h1{font-size:clamp(25px,4vw,39px);font-weight:normal;letter-spacing:.12em;margin:0 0 10px}
+.subtitle{font:11px Arial,sans-serif;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:26px;align-items:center}
+.watch-card,.moon-card,.metrics{background:linear-gradient(145deg,#141a29,#0c101a);border:1px solid #ffffff13;border-radius:20px;box-shadow:0 25px 70px #0007}
+.watch-card{padding:25px 20px 22px;text-align:center}
+.watch{width:min(72vw,470px);aspect-ratio:1;margin:0 auto 20px;position:relative;border-radius:50%;
+ background:radial-gradient(circle,#111827 0 58%,#090c14 59% 67%,#1b2232 68% 71%,#080b12 72% 100%);
+ border:2px solid #4d4b44;box-shadow:inset 0 0 0 7px #0b0d13,inset 0 0 30px #000,0 0 0 5px #171b25,0 0 35px #0a0d17}
+.watch:before{content:"";position:absolute;inset:5%;border-radius:50%;border:1px solid #c8aa7233}
+.ticks,.numbers{position:absolute;inset:0}
+.tick{position:absolute;left:50%;top:5%;width:1px;height:7px;background:#777e8d;transform-origin:50% 100%}
+.tick.major{height:13px;width:2px;background:var(--gold)}
+.number{position:absolute;transform:translate(-50%,-50%);font-size:clamp(15px,2.4vw,23px);color:#e5ddcb;text-shadow:0 1px 5px #000}
+.brandmark{position:absolute;top:31%;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.25em;color:var(--gold);white-space:nowrap}
+.submark{position:absolute;top:36%;left:50%;transform:translateX(-50%);font:8px Arial,sans-serif;letter-spacing:.2em;color:#818ba0}
+.hand{position:absolute;left:50%;top:50%;border-radius:8px;transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg)}
+.hour{height:24%;width:6px;top:26%;background:linear-gradient(90deg,#9c8557,#f3dfaa,#9c8557);box-shadow:0 0 2px #000}
+.minute{height:34%;width:3px;top:16%;background:linear-gradient(90deg,#b29a68,#fff0c5,#b29a68)}
+.second{height:39%;width:1px;top:11%;background:#c66f65}
+.second:after{content:"";position:absolute;bottom:-12px;left:-3px;width:7px;height:7px;border-radius:50%;background:#c66f65}
+.centerpin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid #f3dfaa;box-shadow:0 0 0 4px #c8aa7220}
+.digital{font:clamp(25px,4vw,35px) Arial,sans-serif;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:#f0e9d8}
+.date{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:.1em;margin-top:8px;text-transform:uppercase}
+.side{display:flex;flex-direction:column;gap:18px}
+.moon-card{padding:25px 23px}
+.card-label{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.moon-row{display:flex;align-items:center;gap:22px;margin:22px 0 14px}
+.moon{width:105px;height:105px;flex:none;border-radius:50%;position:relative;overflow:hidden;background:#d9dce6;box-shadow:0 0 25px #aab9e533}
+.moon-shadow{position:absolute;inset:0;border-radius:50%;background:#090d18}
+.moon-name{font-size:24px;margin-bottom:8px}
+.moon-desc{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
+.moon-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:17px}
+.stat-label{font:9px Arial,sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.stat-value{font-size:19px;margin-top:6px;color:var(--ivory)}
+.metrics{margin-top:24px;padding:24px}
+.metrics-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.metrics-title{font-size:21px}
+.live{font:9px Arial,sans-serif;color:#7ebc9a;letter-spacing:.15em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{padding:15px;background:#080c14;border:1px solid #ffffff0e;border-radius:12px}
+.metric-label{font:9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.metric-value{font:21px Arial,sans-serif;margin:12px 0 8px;font-variant-numeric:tabular-nums}
+.track{height:2px;background:#283044;overflow:hidden}
+.track span{display:block;height:100%;background:linear-gradient(90deg,var(--gold-soft),var(--gold))}
+footer{text-align:center;padding-top:25px;color:#586174;font:9px Arial,sans-serif;letter-spacing:.17em}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.watch-card{padding:20px 10px}}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="logo">EMBER<span>WILD</span></div>
- <small>Version 0.2 · The Living World</small>
- <small id="worldClock">Tag 1 · 08:00</small>
-</header>
-
 <main>
- <section id="gameArea">
-  <canvas id="world"></canvas>
-
-  <div id="hud">
-   <div class="stat" id="biome">🌲 Wald</div>
-   <div class="stat" id="level">Level 1</div>
-   <div class="stat" id="coins">0 Münzen</div>
+<header><div class="brand">NOCTURNE · Horology</div><div class="header-note">Live local time<br>Precision in every moment</div></header>
+<section class="hero"><h1>THE COSMIC TIMEPIECE</h1><div class="subtitle">Zeit · Mond · Bewegung</div></section>
+<section class="layout">
+  <div class="watch-card">
+    <div class="watch" id="watch"><div class="ticks" id="ticks"></div><div class="numbers" id="numbers"></div>
+      <div class="brandmark">NOCTURNE</div><div class="submark">ASTRONOMICAL EDITION</div>
+      <div class="hand hour" id="hour"></div><div class="hand minute" id="minute"></div><div class="hand second" id="second"></div><div class="centerpin"></div>
+    </div>
+    <div class="digital" id="digital">00:00:00</div><div class="date" id="date">Loading local time</div>
   </div>
-
-  <canvas id="minimap"></canvas>
-
-  <div id="hint">
-   WASD: Bewegen · Shift: Sprinten · E: Sammeln ·
-   Leertaste: Angreifen · I: Inventar · C: Crafting
+  <div class="side">
+    <div class="moon-card">
+      <div class="card-label">Current lunar phase</div>
+      <div class="moon-row"><div class="moon"><div class="moon-shadow" id="moonShadow"></div></div><div><div class="moon-name" id="moonName">Moon phase</div><div class="moon-desc" id="moonDesc">The moon's monthly orbit</div></div></div>
+      <div class="moon-stats"><div><div class="stat-label">Illumination</div><div class="stat-value" id="illum">—</div></div><div><div class="stat-label">Moon age</div><div class="stat-value" id="age">—</div></div></div>
+    </div>
+    <div class="moon-card"><div class="card-label">A moment in time</div><div class="moon-desc" style="margin-top:17px">Every second is part of a larger cycle. A day turns, the moon moves, and the year slowly unfolds.</div><div class="moon-stats"><div><div class="stat-label">Week</div><div class="stat-value" id="week">—</div></div><div><div class="stat-label">Day of year</div><div class="stat-value" id="doy">—</div></div></div></div>
   </div>
- </section>
-
- <aside>
-  <div class="panel">
-   <h2>Überleben</h2>
-   <div>❤️ Leben <span id="hpText"></span></div>
-   <div class="bar"><div id="hpBar" class="fill hp"></div></div>
-
-   <div>🍖 Hunger <span id="foodText"></span></div>
-   <div class="bar"><div id="foodBar" class="fill food"></div></div>
-
-   <div>💧 Durst <span id="waterText"></span></div>
-   <div class="bar"><div id="waterBar" class="fill water"></div></div>
-
-   <div>⚡ Ausdauer <span id="stText"></span></div>
-   <div class="bar"><div id="stBar" class="fill stamina"></div></div>
-
-   <div>⭐ Erfahrung <span id="xpText"></span></div>
-   <div class="bar"><div id="xpBar" class="fill" style="background:#b89ce8"></div></div>
-  </div>
-
-  <div class="panel">
-   <h2>Inventar</h2>
-   <div id="items"></div>
-  </div>
-
-  <div class="panel">
-   <h2>Aktionen</h2>
-   <div class="buttons">
-    <button onclick="openInventory()">Inventar</button>
-    <button onclick="openCrafting()">Crafting</button>
-    <button onclick="eat()">Essen</button>
-    <button onclick="drink()">Trinken</button>
-    <button onclick="save()">Speichern</button>
-    <button onclick="load()">Laden</button>
-   </div>
-  </div>
-
-  <div class="panel">
-   <h2>Abenteuer-Log</h2>
-   <div id="log"></div>
-  </div>
- </aside>
+</section>
+<section class="metrics"><div class="metrics-head"><div class="metrics-title">Cycles in motion</div><div class="live">● LIVE · UPDATING</div></div>
+<div class="grid" id="grid"></div></section>
+<footer>LOCAL SYSTEM TIME · APPROXIMATE ASTRONOMICAL MOON PHASE · NOCTURNE</footer>
 </main>
-
-<div class="modal" id="modal">
- <div class="modalbox">
-  <div id="modalContent"></div>
-  <br>
-  <button onclick="closeModal()">Schließen</button>
- </div>
-</div>
-
-<div id="toast"></div>
-
-<div id="start">
- <div class="startbox">
-  <h1>EMBER<span>WILD</span></h1>
-  <p>Eine unbekannte Welt. Keine Erinnerung. Keine Hilfe.
-  Nur du und die Wildnis.</p>
-  <p>Erkunde vier Biome, sammle Ressourcen, stelle Ausrüstung her
-  und überlebe so lange du kannst.</p>
-  <button onclick="startGame()">Neues Abenteuer</button>
-  <button onclick="continueGame()">Spiel fortsetzen</button>
- </div>
-</div>
-
 <script>
-"use strict";
-
-// ==========================================
-// 1. GRUNDEINSTELLUNGEN
-// ==========================================
-
-const canvas=document.getElementById("world");
-const ctx=canvas.getContext("2d");
-const mini=document.getElementById("minimap");
-const mctx=mini.getContext("2d");
-
-const TILE=32;
-const MAP_W=100;
-const MAP_H=100;
-
-let game=null;
-let keys={};
-let lastTime=0;
-let toastTimeout=null;
-
-const ITEMS={
- wood:"🪵 Holz",
- stone:"🪨 Stein",
- berry:"🫐 Beeren",
- herb:"🌿 Kräuter",
- fiber:"🧵 Fasern",
- meat:"🍖 Fleisch",
- water:"💧 Wasser",
- potion:"🧪 Heiltrank",
- sword:"🗡️ Schwert"
-};
-
-const BIOMES={
- forest:{name:"Wald",color:"#365b3d"},
- desert:{name:"Wüste",color:"#b49a5d"},
- snow:{name:"Schneegebirge",color:"#a6bbc3"},
- swamp:{name:"Sumpf",color:"#48583c"}
-};
-
-// ==========================================
-// 2. WELTGENERATOR
-// ==========================================
-
-function randomBiome(x,y){
- let a=Math.sin(x*.075)+Math.cos(y*.09);
- let b=Math.sin((x+y)*.045);
-
- if(a>1.15)return "snow";
- if(a<-.95)return "desert";
- if(b<-.55)return "swamp";
- return "forest";
+const ticks=document.getElementById('ticks'), numbers=document.getElementById('numbers');
+for(let i=0;i<60;i++){let t=document.createElement('div');t.className='tick'+(i%5===0?' major':'');t.style.transform=`translateX(-50%) rotate(${i*6}deg)`;t.style.transformOrigin='50% 100%';ticks.appendChild(t)}
+for(let n=1;n<=12;n++){let e=document.createElement('div');e.className='number';e.textContent=n;let a=n*Math.PI/6;e.style.left=`${50+Math.sin(a)*39}%`;e.style.top=`${50-Math.cos(a)*39}%`;numbers.appendChild(e)}
+const fmt=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const dateFmt=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+const cycle=29.530588853, knownNewMoon=Date.UTC(2000,0,6,18,14);
+const phases=['Neumond','Zunehmende Sichel','Erstes Viertel','Zunehmender Mond','Vollmond','Abnehmender Mond','Letztes Viertel','Abnehmende Sichel'];
+function update(){
+ const now=new Date(),ms=now.getMilliseconds(),s=now.getSeconds()+ms/1000,m=now.getMinutes()+s/60,h=now.getHours()%12+m/60;
+ document.getElementById('second').style.transform=`translateX(-50%) rotate(${s*6}deg)`;
+ document.getElementById('minute').style.transform=`translateX(-50%) rotate(${m*6}deg)`;
+ document.getElementById('hour').style.transform=`translateX(-50%) rotate(${h*30}deg)`;
+ document.getElementById('digital').textContent=fmt.format(now);document.getElementById('date').textContent=dateFmt.format(now);
+ const days=(now.getTime()-knownNewMoon)/86400000,age=((days%cycle)+cycle)%cycle,phase=age/cycle,illum=(1-Math.cos(phase*2*Math.PI))/2;
+ let idx=Math.round(phase*8)%8;document.getElementById('moonName').textContent=phases[idx];
+ document.getElementById('moonDesc').textContent=`Lunar cycle · ${age.toFixed(1)} days after new moon`;
+ document.getElementById('illum').textContent=Math.round(illum*100)+'%';document.getElementById('age').textContent=age.toFixed(1)+' days';
+ // Shadow shape/position approximates waxing and waning crescent and gibbous phases
+ const shadow=document.getElementById('moonShadow');let offset=(phase<.5?1:-1)*(Math.abs(phase-.5)*2);
+ shadow.style.transform=`translateX(${offset*100}%)`;shadow.style.opacity=String(Math.max(.05,1-illum));
+ const start=new Date(now.getFullYear(),0,0),doy=Math.floor((now-start)/86400000);
+ const jan4=new Date(now.getFullYear(),0,4),week=Math.ceil((((now-jan4)/86400000)+jan4.getDay()+1)/7);
+ document.getElementById('week').textContent='W '+String(week).padStart(2,'0');document.getElementById('doy').textContent=doy+' / '+(new Date(now.getFullYear(),11,31).getDate()===31?((now.getFullYear()%4===0&&now.getFullYear()%100!==0)||now.getFullYear()%400===0)?366:365:365);
+ const sec=now.getSeconds()+ms/1000,min=now.getMinutes()+sec/60,hr=now.getHours()+min/60,day=hr/24,weekp=(now.getDay()+day)/7,monthp=(now.getDate()-1+day)/(new Date(now.getFullYear(),now.getMonth()+1,0).getDate()),yearp=(doy-1+day)/((new Date(now.getFullYear(),11,31).getDate()===31&&((now.getFullYear()%4===0&&now.getFullYear()%100!==0)||now.getFullYear()%400===0))?366:365);
+ const data=[['Seconds / minute',`${Math.floor(sec)} / 60`,sec/60],['Minutes / hour',`${Math.floor(min)} / 60`,min/60],['Hours / day',`${Math.floor(hr)} / 24`,hr/24],['Days / week',`${now.getDay()} / 7`,weekp],['Days / month',`${now.getDate()} / ${new Date(now.getFullYear(),now.getMonth()+1,0).getDate()}`,monthp],['Days / year',`${doy} / ${((now.getFullYear()%4===0&&now.getFullYear()%100!==0)||now.getFullYear()%400===0)?366:365}`,yearp],['Moon cycle',`${age.toFixed(1)} / 29.5 d`,phase],['Year elapsed',`${(yearp*100).toFixed(1)}%`,yearp]];
+ document.getElementById('grid').innerHTML=data.map(x=>`<div class="metric"><div class="metric-label">${x[0]}</div><div class="metric-value">${x[1]}</div><div class="track"><span style="width:${Math.max(0,Math.min(100,x[2]*100))}%"></span></div></div>`).join('');
 }
-
-function generateWorld(){
- let tiles=[];
- let objects=[];
- let id=0;
-
- for(let y=0;y<MAP_H;y++){
-  tiles[y]=[];
-
-  for(let x=0;x<MAP_W;x++){
-   let biome=randomBiome(x,y);
-   let r=Math.random();
-
-   let type="grass";
-
-   if(biome==="forest"){
-    if(r<.05)type="water";
-   }
-   if(biome==="desert"){
-    type="sand";
-    if(r<.035)type="water";
-   }
-   if(biome==="snow"){
-    type="snow";
-    if(r<.04)type="water";
-   }
-   if(biome==="swamp"){
-    type="mud";
-    if(r<.09)type="water";
-   }
-
-   tiles[y][x]={biome,type};
-  }
- }
-
- // Ressourcen und Gegner
- for(let y=2;y<MAP_H-2;y++){
-  for(let x=2;x<MAP_W-2;x++){
-   if(Math.hypot(x-50,y-50)<5)continue;
-
-   let biome=tiles[y][x].biome;
-   let r=Math.random();
-   let type=null;
-
-   if(biome==="forest"){
-    if(r<.11)type="tree";
-    else if(r<.16)type="rock";
-    else if(r<.20)type="berry";
-    else if(r<.23)type="herb";
-    else if(r<.245)type="wolf";
-   }
-
-   if(biome==="desert"){
-    if(r<.08)type="rock";
-    else if(r<.11)type="cactus";
-    else if(r<.125)type="scorpion";
-   }
-
-   if(biome==="snow"){
-    if(r<.09)type="rock";
-    else if(r<.12)type="ice";
-    else if(r<.135)type="wolf";
-   }
-
-   if(biome==="swamp"){
-    if(r<.08)type="herb";
-    else if(r<.11)type="berry";
-    else if(r<.13)type="monster";
-   }
-
-   if(type){
-    objects.push({
-     id:id++,type,x,y,alive:true,
-     hp:["wolf","scorpion","monster"].includes(type)?40:1,
-     maxHp:40,
-     respawn:0
-    });
-   }
-  }
- }
-
- return {tiles,objects};
-}
-
-// ==========================================
-// 3. SPIELER UND SPIELSTAND
-// ==========================================
-
-function createPlayer(){
- return {
-  x:50*TILE,
-  y:50*TILE,
-  hp:100,maxHp:100,
-  hunger:100,thirst:100,
-  stamina:100,maxStamina:100,
-  level:1,xp:0,xpNeed:35,
-  damage:12,coins:0,
-  direction:{x:0,y:1}
- };
-}
-
-function newGame(){
- let world=generateWorld();
-
- game={
-  world,
-  player:createPlayer(),
-  inventory:{
-   wood:0,stone:0,berry:4,herb:0,
-   fiber:0,meat:0,water:2,potion:0,sword:0
-  },
-  day:1,
-  time:480,
-  kills:0,
-  weather:"Klar"
- };
-
- document.getElementById("start").style.display="none";
-
- log("Du erwachst auf einer unbekannten Lichtung.");
- log("Erkunde die Welt und finde heraus, was sie verbirgt.");
- updateUI();
-}
-
-// ==========================================
-// 4. SPIELSTEUERUNG
-// ==========================================
-
-window.addEventListener("keydown",e=>{
- let k=e.key.toLowerCase();
-
- if([" ","arrowup","arrowdown","arrowleft","arrowright"].includes(k)){
-  e.preventDefault();
- }
-
- keys[k]=true;
-
- if(!game)return;
- if(e.repeat)return;
-
- if(k==="e")interact();
- if(k===" ")attack();
- if(k==="i")openInventory();
- if(k==="c")openCrafting();
- if(k==="escape")closeModal();
-});
-
-window.addEventListener("keyup",e=>{
- keys[e.key.toLowerCase()]=false;
-});
-
-function movePlayer(dt){
- let p=game.player;
-
- let dx=0,dy=0;
-
- if(keys.w||keys.arrowup)dy--;
- if(keys.s||keys.arrowdown)dy++;
- if(keys.a||keys.arrowleft)dx--;
- if(keys.d||keys.arrowright)dx++;
-
- if(dx===0&&dy===0){
-  p.stamina=Math.min(p.maxStamina,p.stamina+15*dt);
-  return;
- }
-
- let length=Math.hypot(dx,dy);
- dx/=length;dy/=length;
-
- let sprint=keys.shift&&p.stamina>2;
- let speed=sprint?210:135;
-
- if(sprint)p.stamina-=18*dt;
- else p.stamina=Math.min(p.maxStamina,p.stamina+8*dt);
-
- let nx=p.x+dx*speed*dt;
- let ny=p.y+dy*speed*dt;
-
- if(canWalk(nx,p.y))p.x=nx;
- if(canWalk(p.x,ny))p.y=ny;
-
- p.direction={x:dx,y:dy};
-}
-
-function canWalk(x,y){
- let tx=Math.floor(x/TILE);
- let ty=Math.floor(y/TILE);
-
- if(tx<0||ty<0||tx>=MAP_W||ty>=MAP_H)return false;
-
- return game.world.tiles[ty][tx].type!=="water";
-}
-
-// ==========================================
-// 5. RESSOURCEN UND INTERAKTION
-// ==========================================
-
-function nearestObject(){
- let p=game.player;
- let nearest=null;
- let distance=65;
-
- for(let o of game.world.objects){
-  if(!o.alive)continue;
-
-  let d=Math.hypot(
-   o.x*TILE+16-p.x,
-   o.y*TILE+16-p.y
-  );
-
-  if(d<distance){
-   nearest=o;
-   distance=d;
-  }
- }
-
- return nearest;
-}
-
-function addItem(item,n=1){
- game.inventory[item]=(game.inventory[item]||0)+n;
- updateUI();
-}
-
-function spendItem(item,n){
- if((game.inventory[item]||0)<n)return false;
- game.inventory[item]-=n;
- return true;
-}
-
-function interact(){
- let o=nearestObject();
-
- if(!o){
-  notify("Hier gibt es nichts zu sammeln.");
-  return;
- }
-
- if(["wolf","scorpion","monster"].includes(o.type)){
-  attack(o);
-  return;
- }
-
- let drops={
-  tree:{wood:3,fiber:1},
-  rock:{stone:2},
-  berry:{berry:3},
-  herb:{herb:2},
-  cactus:{fiber:2},
-  ice:{water:2}
- };
-
- let reward=drops[o.type];
-
- if(!reward)return;
-
- for(let [item,n] of Object.entries(reward)){
-  addItem(item,n);
- }
-
- o.alive=false;
-
- log("Ressourcen gesammelt: "+Object.entries(reward)
-  .map(([k,n])=>n+"x "+ITEMS[k]).join(", "));
-
- gainXP(4);
- updateUI();
-}
-
-// ==========================================
-// 6. KAMPFSYSTEM
-// ==========================================
-
-function attack(target=null){
- let p=game.player;
-
- if(p.stamina<8){
-  notify("Zu wenig Ausdauer!");
-  return;
- }
-
- if(!target){
-  target=nearestObject();
-
-  if(!target||!["wolf","scorpion","monster"].includes(target.type)){
-   notify("Kein Gegner in Reichweite.");
-   return;
-  }
- }
-
- let d=Math.hypot(target.x*TILE+16-p.x,target.y*TILE+16-p.y);
-
- if(d>75){
-  notify("Du bist zu weit entfernt.");
-  return;
- }
-
- p.stamina-=8;
-
- let damage=p.damage+(p.damageBonus||0);
-
- target.hp-=damage;
-
- log("Du verursachst "+damage+" Schaden.");
-
- if(target.hp<=0){
-  target.alive=false;
-  game.kills++;
-
-  addItem("meat",1);
-  p.coins+=4;
-
-  gainXP(18);
-  log("Gegner besiegt! Fleisch und 4 Münzen erhalten.");
- }else{
-  p.hp-=5;
-
-  log("Der Gegner trifft dich für 5 Schaden.");
-
-  if(p.hp<=0)respawn();
- }
-
- updateUI();
-}
-
-function respawn(){
- let p=game.player;
-
- p.hp=50;
- p.hunger=Math.max(30,p.hunger);
- p.thirst=Math.max(30,p.thirst);
- p.x=50*TILE;
- p.y=50*TILE;
-
- p.coins=Math.floor(p.coins*.8);
-
- log("Du wurdest besiegt und wachst an der Lichtung auf.");
- notify("Du bist wieder aufgewacht.");
-}
-
-// ==========================================
-// 7. ERFAHRUNG UND LEVEL
-// ==========================================
-
-function gainXP(n){
- let p=game.player;
-
- p.xp+=n;
-
- while(p.xp>=p.xpNeed){
-  p.xp-=p.xpNeed;
-  p.level++;
-
-  p.xpNeed=Math.floor(p.xpNeed*1.45);
-
-  p.maxHp+=12;
-  p.hp=p.maxHp;
-
-  p.damage+=2;
-
-  log("LEVEL UP! Du bist jetzt Level "+p.level+".");
-  notify("NEUES LEVEL!");
- }
-}
-
-// ==========================================
-// 8. SURVIVAL
-// ==========================================
-
-function eat(){
- if(spendItem("berry",1)){
-  game.player.hunger=Math.min(100,game.player.hunger+20);
-  game.player.hp=Math.min(100+game.player.level*12,game.player.hp+5);
-  log("Du isst Beeren.");
- }else if(spendItem("meat",1)){
-  game.player.hunger=Math.min(100,game.player.hunger+40);
-  log("Du isst Fleisch.");
- }else{
-  notify("Du hast nichts Essbares.");
-  return;
- }
-
- updateUI();
-}
-
-function drink(){
- if(!spendItem("water",1)){
-  notify("Du hast kein Wasser.");
-  return;
- }
-
- game.player.thirst=Math.min(100,game.player.thirst+45);
- log("Du trinkst frisches Wasser.");
- updateUI();
-}
-
-function survivalUpdate(dt){
- let p=game.player;
-
- p.hunger=Math.max(0,p.hunger-.13*dt);
- p.thirst=Math.max(0,p.thirst-.2*dt);
-
- if(p.hunger===0)p.hp-=2*dt;
- if(p.thirst===0)p.hp-=4*dt;
-
- if(p.hp<=0)respawn();
-}
-
-// ==========================================
-// 9. CRAFTING
-// ==========================================
-
-const RECIPES={
- sword:{
-  name:"Holzschwert",
-  cost:{wood:5,stone:3},
-  output:"sword",
-  amount:1
- },
- potion:{
-  name:"Heiltrank",
-  cost:{herb:2,berry:2},
-  output:"potion",
-  amount:1
- },
- water:{
-  name:"Wasserflasche",
-  cost:{herb:1},
-  output:"water",
-  amount:1
- }
-};
-
-function craft(id){
- let r=RECIPES[id];
-
- for(let [item,n] of Object.entries(r.cost)){
-  if((game.inventory[item]||0)<n){
-   notify("Materialien fehlen.");
-   return;
-  }
- }
-
- for(let [item,n] of Object.entries(r.cost)){
-  spendItem(item,n);
- }
-
- addItem(r.output,r.amount);
-
- if(id==="sword"){
-  game.player.damage+=8;
- }
-
- log(r.name+" hergestellt.");
- openCrafting();
- updateUI();
-}
-
-function openCrafting(){
- if(!game)return;
-
- let html="<h2>Werkbank & Crafting</h2>";
-
- for(let [id,r] of Object.entries(RECIPES)){
-  let costs=Object.entries(r.cost)
-   .map(([k,n])=>n+"x "+ITEMS[k]).join(" + ");
-
-  html+=`
-   <div class="recipe">
-    <b>${r.name}</b>
-    <p>Benötigt: ${costs}</p>
-    <button onclick="craft('${id}')">Herstellen</button>
-   </div>
-  `;
- }
-
- showModal(html);
-}
-
-// ==========================================
-// 10. INVENTAR
-// ==========================================
-
-function openInventory(){
- if(!game)return;
-
- let html="<h2>Dein Inventar</h2>";
-
- for(let [k,name] of Object.entries(ITEMS)){
-  html+=`
-   <div class="recipe">
-    <b>${name}</b>
-    <p>Besitz: ${game.inventory[k]||0}</p>
-   </div>
-  `;
- }
-
- html+=`<div class="recipe"><b>🗡️ Angriffsschaden</b><p>${game.player.damage}</p></div>`;
-
- showModal(html);
-}
-
-// ==========================================
-// 11. ZEIT UND TAG-NACHT-ZYKLUS
-// ==========================================
-
-function timeUpdate(dt){
- game.time+=dt*3;
-
- if(game.time>=1440){
-  game.time-=1440;
-  game.day++;
-
-  log("Ein neuer Tag beginnt. Tag "+game.day+".");
-
-  game.weather=Math.random()<.25?"Regen":"Klar";
- }
-}
-
-function isNight(){
- return game.time>19*60||game.time<6*60;
-}
-
-// ==========================================
-// 12. ZEICHNEN DER WELT
-// ==========================================
-
-function resize(){
- let rect=document.getElementById("gameArea").getBoundingClientRect();
-
- canvas.width=Math.max(320,rect.width);
- canvas.height=Math.max(250,rect.height);
-
- draw();
-}
-
-window.addEventListener("resize",resize);
-
-function camera(){
- let p=game.player;
-
- return {
-  x:Math.max(0,Math.min(MAP_W*TILE-canvas.width,p.x-canvas.width/2)),
-  y:Math.max(0,Math.min(MAP_H*TILE-canvas.height,p.y-canvas.height/2))
- };
-}
-
-function drawWorld(cam){
- let startX=Math.floor(cam.x/TILE);
- let startY=Math.floor(cam.y/TILE);
- let endX=Math.min(MAP_W,startX+Math.ceil(canvas.width/TILE)+1);
- let endY=Math.min(MAP_H,startY+Math.ceil(canvas.height/TILE)+1);
-
- for(let y=startY;y<endY;y++){
-  for(let x=startX;x<endX;x++){
-   let tile=game.world.tiles[y][x];
-   let sx=x*TILE-cam.x;
-   let sy=y*TILE-cam.y;
-
-   let colors={
-    grass:"#365b3d",
-    sand:"#b49a5d",
-    snow:"#a6bbc3",
-    mud:"#48583c",
-    water:"#315c79"
-   };
-
-   ctx.fillStyle=colors[tile.type];
-   ctx.fillRect(sx,sy,TILE,TILE);
-
-   if(Math.random()<0.00001){
-    ctx.fillStyle="#ffffff22";
-    ctx.fillRect(sx,sy,TILE,TILE);
-   }
-  }
- }
-}
-
-function drawObjects(cam){
- let icons={
-  tree:"🌳",
-  rock:"🪨",
-  berry:"🫐",
-  herb:"🌿",
-  wolf:"🐺",
-  cactus:"🌵",
-  ice:"🧊",
-  scorpion:"🦂",
-  monster:"👹"
- };
-
- for(let o of game.world.objects){
-  if(!o.alive)continue;
-
-  let x=o.x*TILE+16-cam.x;
-  let y=o.y*TILE+16-cam.y;
-
-  if(x<-40||y<-40||x>canvas.width+40||y>canvas.height+40)continue;
-
-  ctx.font="25px Arial";
-  ctx.textAlign="center";
-  ctx.textBaseline="middle";
-  ctx.fillText(icons[o.type],x,y);
-
-  if(["wolf","scorpion","monster"].includes(o.type)){
-   ctx.fillStyle="#111";
-   ctx.fillRect(x-14,y-20,28,4);
-   ctx.fillStyle="#d65b55";
-   ctx.fillRect(x-14,y-20,28*Math.max(0,o.hp/o.maxHp),4);
-  }
- }
-}
-
-function drawPlayer(cam){
- let p=game.player;
- let x=p.x-cam.x;
- let y=p.y-cam.y;
-
- ctx.fillStyle="#0006";
- ctx.beginPath();
- ctx.ellipse(x,y+12,12,5,0,0,Math.PI*2);
- ctx.fill();
-
- ctx.font="28px Arial";
- ctx.textAlign="center";
- ctx.textBaseline="middle";
- ctx.fillText("🧑‍🌾",x,y);
-
- if(isNight()){
-  let gradient=ctx.createRadialGradient(x,y,30,x,y,380);
-  gradient.addColorStop(0,"#00000000");
-  gradient.addColorStop(1,"#07101bba");
-  ctx.fillStyle=gradient;
-  ctx.fillRect(0,0,canvas.width,canvas.height);
- }
-}
-
-function draw(){
- if(!game)return;
-
- let cam=camera();
-
- ctx.clearRect(0,0,canvas.width,canvas.height);
-
- drawWorld(cam);
- drawObjects(cam);
- drawPlayer(cam);
- drawMinimap();
-}
-
-// ==========================================
-// 13. MINIMAP
-// ==========================================
-
-function drawMinimap(){
- let size=mini.width=145;
- mini.height=145;
-
- let scale=size/MAP_W;
-
- for(let y=0;y<MAP_H;y++){
-  for(let x=0;x<MAP_W;x++){
-   let biome=game.world.tiles[y][x].biome;
-   let colors={
-    forest:"#426c48",
-    desert:"#b69b5c",
-    snow:"#b5cbd1",
-    swamp:"#566a42"
-   };
-
-   mctx.fillStyle=colors[biome];
-   mctx.fillRect(x*scale,y*scale,scale+1,scale+1);
-  }
- }
-
- mctx.fillStyle="white";
- mctx.beginPath();
- mctx.arc(
-  game.player.x/(TILE*MAP_W)*size,
-  game.player.y/(TILE*MAP_H)*size,
-  3,0,Math.PI*2
- );
- mctx.fill();
-}
-
-// ==========================================
-// 14. BENUTZEROBERFLÄCHE
-// ==========================================
-
-function updateUI(){
- if(!game)return;
-
- let p=game.player;
-
- function bar(id,textId,value,max){
-  document.getElementById(id).style.width=
-   Math.max(0,value/max*100)+"%";
-
-  document.getElementById(textId).textContent=
-   Math.ceil(value)+"/"+max;
- }
-
- bar("hpBar","hpText",p.hp,p.maxHp);
- bar("foodBar","foodText",p.hunger,100);
- bar("waterBar","waterText",p.thirst,100);
- bar("stBar","stText",p.stamina,p.maxStamina);
- bar("xpBar","xpText",p.xp,p.xpNeed);
-
- document.getElementById("level").textContent="Level "+p.level;
- document.getElementById("coins").textContent=p.coins+" Münzen";
-
- let tile=game.world.tiles[
-  Math.floor(p.y/TILE)
- ][Math.floor(p.x/TILE)];
-
- document.getElementById("biome").textContent=
-  "🌍 "+BIOMES[tile.biome].name;
-
- let items=document.getElementById("items");
- items.innerHTML="";
-
- for(let [k,name] of Object.entries(ITEMS)){
-  let div=document.createElement("div");
-  div.className="item";
-  div.textContent=name+" × "+(game.inventory[k]||0);
-  items.appendChild(div);
- }
-
- let hours=Math.floor(game.time/60)%24;
- let minutes=Math.floor(game.time%60);
-
- document.getElementById("worldClock").textContent=
-  `Tag ${game.day} · ${String(hours).padStart(2,"0")}:${String(minutes).padStart(2,"0")}`;
-}
-
-// ==========================================
-// 15. MODAL UND LOG
-// ==========================================
-
-function showModal(html){
- document.getElementById("modalContent").innerHTML=html;
- document.getElementById("modal").style.display="flex";
-}
-
-function closeModal(){
- document.getElementById("modal").style.display="none";
-}
-
-function log(message){
- let el=document.getElementById("log");
- let p=document.createElement("p");
- p.textContent="› "+message;
- el.prepend(p);
-
- while(el.children.length>30){
-  el.lastChild.remove();
- }
-}
-
-function notify(message){
- let el=document.getElementById("toast");
- el.textContent=message;
- el.style.opacity=1;
-
- clearTimeout(toastTimeout);
-
- toastTimeout=setTimeout(()=>{
-  el.style.opacity=0;
- },1800);
-}
-
-// ==========================================
-// 16. SPEICHERN UND LADEN
-// ==========================================
-
-function save(){
- if(!game)return;
-
- localStorage.setItem("emberwild-save",JSON.stringify(game));
-
- notify("Spielstand gespeichert.");
- log("Fortschritt gespeichert.");
-}
-
-function load(){
- let data=localStorage.getItem("emberwild-save");
-
- if(!data){
-  notify("Kein Spielstand gefunden.");
-  return;
- }
-
- try{
-  game=JSON.parse(data);
-  updateUI();
-  draw();
-  closeModal();
-  log("Spielstand geladen.");
-  notify("Willkommen zurück!");
- }catch(e){
-  notify("Spielstand beschädigt.");
- }
-}
-
-function continueGame(){
- let data=localStorage.getItem("emberwild-save");
-
- if(data){
-  try{
-   game=JSON.parse(data);
-   document.getElementById("start").style.display="none";
-   updateUI();
-   log("Willkommen zurück in EMBERWILD.");
-  }catch(e){
-   notify("Spielstand konnte nicht geladen werden.");
-  }
- }else{
-  notify("Kein Spielstand vorhanden.");
- }
-}
-
-// ==========================================
-// 17. HAUPTSCHLEIFE
-// ==========================================
-
-function update(dt){
- if(!game)return;
-
- movePlayer(dt);
- survivalUpdate(dt);
- timeUpdate(dt);
-
- if(game.player.hp<=0)respawn();
-}
-
-function loop(timestamp){
- let dt=Math.min((timestamp-lastTime)/1000||0,.05);
- lastTime=timestamp;
-
- if(game){
-  update(dt);
-  draw();
-  updateUI();
- }
-
- requestAnimationFrame(loop);
-}
-
-// ==========================================
-// 18. SPIELSTART
-// ==========================================
-
-function startGame(){
- newGame();
- resize();
- log("Die Wildnis wartet auf dich.");
-}
-
-requestAnimationFrame(loop);
-
+update();requestAnimationFrame(function loop(){update();requestAnimationFrame(loop)});
 </script>
-</body>
-</html>
+</body></html>
 
 
 
